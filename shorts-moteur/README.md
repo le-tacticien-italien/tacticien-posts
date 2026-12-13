@@ -27,6 +27,9 @@ Fabrique automatiquement un Short vertical (1080x1920) : animations aux couleurs
 
 ## Voix
 
+- `"voix": "aucune"` (choix de Theo) : pas de voix, seulement le texte et la musique. Chaque phrase reste à l'écran
+  le temps de la lire (`"lecture"` : secondes par mot, 0,30 par défaut), les sous-titres sont plus gros et la musique plus forte.
+  Dans ce mode, écrire `"texte"` comme on le lit à l'écran, avec des chiffres (« 3-2 à la 93e »), pas en lettres.
 - `"voix": "pocket"` (recommandé) : Pocket TTS de Kyutai (licence CC-BY 4.0, français natif, rapide sur processeur).
   `"voix_pocket"` : un fichier audio de Theo pour cloner sa voix (il faut avoir accepté les conditions de
   huggingface.co/kyutai/pocket-tts et une clé Hugging Face), ou une voix du catalogue comme `"estelle"`.

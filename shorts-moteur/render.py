@@ -130,6 +130,10 @@ def fabriquer_voix(spec, dossier):
     if mode in ("theo", "pocket", "elevenlabs"):
         sons = iter(voix_elevenlabs(spec, dossier) if mode == "elevenlabs" else voix_locale(spec, dossier, mode))
         dire = lambda texte: (next(sons), SR_VOIX)
+    elif mode == "aucune":
+        # Short sans voix : chaque phrase reste à l'écran le temps de la lire (texte + musique)
+        lecture = spec.get("lecture", 0.30)  # secondes par mot
+        dire = lambda texte: (np.zeros(int(SR_VOIX * max(1.6, 0.6 + lecture * len(texte.split()))), np.float32), SR_VOIX)
     else:
         from kokoro_onnx import Kokoro
         modele = os.environ.get("KOKORO_DIR", "/home/claude/tts")
@@ -140,7 +144,7 @@ def fabriquer_voix(spec, dossier):
     for sc in spec["scenes"]:
         sc["_debut"] = t
         for j, ph in enumerate(sc["phrases"]):
-            s, sr = dire(ph.get("dit", ph["texte"]))
+            s, sr = dire(ph["texte"] if mode == "aucune" else ph.get("dit", ph["texte"]))
             s = s.astype(np.float32)
             pause = PAUSE_SCENE if j == len(sc["phrases"]) - 1 else PAUSE
             ph["_debut"], ph["_duree"] = t, len(s) / sr
@@ -148,7 +152,7 @@ def fabriquer_voix(spec, dossier):
             t += len(s) / sr + pause
         sc["_fin"] = t
     voix = np.concatenate(morceaux)
-    voix = voix / np.max(np.abs(voix)) * 0.9
+    voix = voix / max(1e-6, np.max(np.abs(voix))) * 0.9
     sf.write(os.path.join(dossier, "voix.wav"), voix, SR_VOIX)
     spec["scenes"][-1]["_fin"] = t + 1.2
     return t + 1.2
@@ -441,7 +445,7 @@ def sous_titre(img, spec, sc, t):
         cumul += p
         if avance < cumul / tot:
             actif = i; break
-    f = mont(50, "ExtraBold"); d = ImageDraw.Draw(img)
+    f = mont(58 if spec.get("voix") == "aucune" else 50, "ExtraBold"); d = ImageDraw.Draw(img)
     esp = d.textlength(" ", font=f); lignes, cur, lg = [], [], 0
     for i, m in enumerate(mots):
         w = d.textlength(m, font=f)
@@ -532,7 +536,7 @@ def main(chemin, dossier):
     whooshs(spec, total, wh)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", v, "-i", b, "-i", wh, "-filter_complex",
                     f"[0:a]aresample=48000,{clarte}pan=stereo|c0=c0|c1=c0,volume=1.6,apad=whole_dur={total},asplit=2[v][sc];"
-                    f"[1:a]volume=0.5,afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1.3):.2f}:d=1.3[b];"
+                    f"[1:a]volume={0.95 if spec.get('voix') == 'aucune' else 0.5},afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1.3):.2f}:d=1.3[b];"
                     "[b][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[bd];"
                     "[2:a]volume=0.8[w];[bd][v][w]amix=inputs=3:normalize=0,alimiter=limit=0.95[a]",
                     "-map", "[a]", "-c:a", "pcm_s16le", mix], check=True)
