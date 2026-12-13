@@ -17,6 +17,8 @@ COUL = {"blanc": (255, 255, 255), "gris": (170, 185, 215), "or": (245, 196, 66),
         "violet": (170, 120, 255), "orange": (255, 140, 50), "fond": BLEU_BAS}
 VERT_IT, BLANC_IT, ROUGE_IT = (0, 146, 70), (255, 255, 255), (206, 43, 55)
 SR_VOIX, PAUSE, PAUSE_SCENE, DEBUT = 24000, 0.22, 0.42, 0.15
+CLARTE = ("highpass=f=90,equalizer=f=300:t=q:w=1:g=-2.5,equalizer=f=3200:t=q:w=1:g=3,"
+          "highshelf=f=7500:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=5:release=80")
 TRANS = 0.42          # durée de la transition entre deux scènes (secondes)
 HAUT_FIXE = 200       # au-dessus de cette ligne (drapeau + nom de la chaîne), rien ne bouge
 
@@ -523,10 +525,13 @@ def main(chemin, dossier):
     assert p.wait() == 0
     v, b = os.path.join(dossier, "voix.wav"), os.path.join(dossier, "beat.wav")
     mix = os.path.join(dossier, "mix.wav")
+    # voix plus claire : moins de grave étouffé, plus de présence, niveau régulier
+    clarte = spec.get("filtre_voix", CLARTE if spec.get("voix", "auto") in ("pocket", "theo", "elevenlabs") else "")
+    clarte = clarte + "," if clarte else ""
     wh = os.path.join(dossier, "whoosh.wav")
     whooshs(spec, total, wh)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", v, "-i", b, "-i", wh, "-filter_complex",
-                    f"[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0,volume=1.6,apad=whole_dur={total},asplit=2[v][sc];"
+                    f"[0:a]aresample=48000,{clarte}pan=stereo|c0=c0|c1=c0,volume=1.6,apad=whole_dur={total},asplit=2[v][sc];"
                     f"[1:a]volume=0.5,afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1.3):.2f}:d=1.3[b];"
                     "[b][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[bd];"
                     "[2:a]volume=0.8[w];[bd][v][w]amix=inputs=3:normalize=0,alimiter=limit=0.95[a]",
