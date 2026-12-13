@@ -1,7 +1,8 @@
 # Moteur de Shorts du Tacticien Italien
 # Usage : python3 render.py short.json dossier_sortie
-# Le fichier JSON décrit les scènes et les phrases de la voix off ; le moteur fabrique
-# la voix, le beat, les animations calées sur la voix, puis assemble le MP4 vertical.
+# Le fichier JSON décrit les scènes et leurs « temps » (moments où les éléments apparaissent) ;
+# le moteur fabrique le beat, les animations, puis assemble le MP4 vertical. Pas de voix, pas de sous-titres :
+# tout doit se comprendre avec les visuels.
 import json, os, sys, math, subprocess
 import numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -16,146 +17,29 @@ COUL = {"blanc": (255, 255, 255), "gris": (170, 185, 215), "or": (245, 196, 66),
         "rouge": (226, 58, 62), "bleu": (90, 170, 255), "vert": (40, 190, 110),
         "violet": (170, 120, 255), "orange": (255, 140, 50), "fond": BLEU_BAS}
 VERT_IT, BLANC_IT, ROUGE_IT = (0, 146, 70), (255, 255, 255), (206, 43, 55)
-SR_VOIX, PAUSE, PAUSE_SCENE, DEBUT = 24000, 0.22, 0.42, 0.15
-CLARTE = ("highpass=f=90,equalizer=f=300:t=q:w=1:g=-2.5,equalizer=f=3200:t=q:w=1:g=3,"
-          "highshelf=f=7500:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=5:release=80")
+PAUSE_SCENE, DEBUT = 0.3, 0.1
 TRANS = 0.42          # durée de la transition entre deux scènes (secondes)
+DECALAGE = 170       # descend tout le contenu pour le centrer dans l'écran (plus de sous-titres en bas)
 HAUT_FIXE = 200       # au-dessus de cette ligne (drapeau + nom de la chaîne), rien ne bouge
 
 def c(nom):
     return COUL.get(nom, COUL["blanc"]) if isinstance(nom, str) else tuple(nom)
 
-# ---------------------------------------------------------------- voix off
-def nettoyer(x, sr, vitesse, dos):
-    # retire les blancs au début et à la fin de chaque phrase
-    e = np.abs(x) > 0.02 * np.max(np.abs(x))
-    if e.any():
-        i0, i1 = np.argmax(e), len(e) - np.argmax(e[::-1])
-        x = x[max(0, i0 - int(0.03 * sr)): min(len(x), i1 + int(0.08 * sr))]
-    # raccourcit les blancs trop longs à l'intérieur d'une phrase (plus de 0,18 s)
-    fen = int(0.02 * sr); n = len(x) // fen
-    if n > 0:
-        seuil = 0.03 * np.max(np.abs(x))
-        calme = [np.max(np.abs(x[j * fen:(j + 1) * fen])) < seuil for j in range(n)]
-        garde, run = [], 0
-        for j in range(n):
-            run = run + 1 if calme[j] else 0
-            if run <= 9:
-                garde.append(x[j * fen:(j + 1) * fen])
-        x = np.concatenate(garde + [x[n * fen:]])
-    # accélère un peu sans changer la hauteur de la voix
-    if abs(vitesse - 1) > 0.01:
-        src, dst = os.path.join(dos, "tmp_in.wav"), os.path.join(dos, "tmp_out.wav")
-        sf.write(src, x, sr)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", f"atempo={vitesse}", dst], check=True)
-        x, _ = sf.read(dst, dtype="float32")
-    return x
-
-def voix_locale(spec, dossier, outil):
-    # voix fabriquée en local, toutes les phrases d'un coup (le modèle n'est chargé qu'une fois)
-    #  - "pocket" : Pocket TTS (Kyutai), voix française naturelle, clone la voix de Theo
-    #  - "theo"   : Chatterbox (garde un accent anglais, gardé en secours)
-    if outil == "pocket":
-        py = os.environ.get("POCKET_PY", "/home/claude/pk/bin/python")
-        voix = spec.get("voix_pocket") or os.environ.get("VOIX_THEO_REF", "/home/claude/voix_theo/theo_ref.wav")
-        textes = [ph.get("dit_ia", ph["texte"]) for sc in spec["scenes"] for ph in sc["phrases"]]
-        cmd = lambda jp, dos: [py, os.path.join(ICI, "voix_pocket.py"), jp, dos, voix]
-        vitesse = spec.get("vitesse_theo", 1.0)
-    else:
-        py = os.environ.get("CHATTERBOX_PY", "/home/claude/cb/bin/python")
-        ref = os.environ.get("VOIX_THEO_REF", "/home/claude/voix_theo/theo_ref.wav")
-        textes = [ph.get("dit", ph["texte"]) for sc in spec["scenes"] for ph in sc["phrases"]]
-        cmd = lambda jp, dos: [py, os.path.join(ICI, "voix_clone.py"), jp, dos, ref, json.dumps(spec.get("reglages_voix", {}))]
-        vitesse = spec.get("vitesse_theo", 1.12)
-    dos = os.path.join(dossier, f"phrases_{outil}"); os.makedirs(dos, exist_ok=True)
-    jp = os.path.join(dossier, "phrases.json"); json.dump(textes, open(jp, "w", encoding="utf-8"), ensure_ascii=False)
-    deja = os.path.join(dos, "textes.json")
-    if not (os.path.exists(deja) and json.load(open(deja, encoding="utf-8")) == [textes, cmd(jp, dos)[3:]]):
-        subprocess.run(cmd(jp, dos), check=True)
-        json.dump([textes, cmd(jp, dos)[3:]], open(deja, "w", encoding="utf-8"), ensure_ascii=False)
-    sons = []
-    for i in range(len(textes)):
-        src, wav = os.path.join(dos, f"{i:03d}.wav"), os.path.join(dos, f"{i:03d}_24k.wav")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", str(SR_VOIX), wav], check=True)
-        x, sr = sf.read(wav, dtype="float32")
-        sons.append(nettoyer(x, sr, vitesse, dos))
-    return sons
-
-def identifiants_elevenlabs():
-    # clé et voix : variables ELEVENLABS_API_KEY / ELEVENLABS_VOICE_ID, sinon le fichier privé
-    # /home/claude/tacticien-voix/elevenlabs.json {"api_key", "voice_id"} (dépôt privé, jamais ce dépôt public)
-    cle, voix = os.environ.get("ELEVENLABS_API_KEY"), os.environ.get("ELEVENLABS_VOICE_ID")
-    f = os.environ.get("ELEVENLABS_FICHIER", "/home/claude/tacticien-voix/elevenlabs.json")
-    if (not cle or not voix) and os.path.exists(f):
-        d = json.load(open(f, encoding="utf-8")); cle, voix = cle or d.get("api_key"), voix or d.get("voice_id")
-    if not cle or not voix:
-        raise SystemExit("ElevenLabs : clé ou identifiant de voix introuvable")
-    return cle, voix
-
-def voix_elevenlabs(spec, dossier):
-    # voix de Theo clonée chez ElevenLabs. Le texte envoyé est "dit_ia" s'il existe, sinon "texte"
-    # (ElevenLabs lit bien les noms italiens et les chiffres : pas besoin de l'orthographe phonétique de "dit").
-    import urllib.request, hashlib
-    cle, voix = identifiants_elevenlabs()
-    textes = [ph.get("dit_ia", ph["texte"]) for sc in spec["scenes"] for ph in sc["phrases"]]
-    dos = os.path.join(dossier, "phrases_elevenlabs"); os.makedirs(dos, exist_ok=True)
-    reg = {"stability": 0.45, "similarity_boost": 0.85, "style": 0.25, "use_speaker_boost": True}
-    reg.update(spec.get("reglages_voix", {}))
-    modele = spec.get("modele_voix", "eleven_multilingual_v2")
-    sons = []
-    for i, txt in enumerate(textes):
-        corps = {"text": txt, "model_id": modele, "voice_settings": reg,
-                 "previous_text": " ".join(textes[max(0, i - 2):i]), "next_text": " ".join(textes[i + 1:i + 3])}
-        h = hashlib.sha1(json.dumps([corps, voix], sort_keys=True).encode()).hexdigest()[:12]
-        mp3 = os.path.join(dos, f"{i:03d}_{h}.mp3")
-        if not os.path.exists(mp3):  # déjà fait : on ne repaie pas la même phrase
-            req = urllib.request.Request(
-                f"https://api.elevenlabs.io/v1/text-to-speech/{voix}?output_format=mp3_44100_128",
-                data=json.dumps(corps).encode(), method="POST",
-                headers={"xi-api-key": cle, "Content-Type": "application/json", "Accept": "audio/mpeg"})
-            try:
-                with urllib.request.urlopen(req, timeout=120) as r:
-                    open(mp3, "wb").write(r.read())
-            except urllib.error.HTTPError as e:
-                raise SystemExit(f"ElevenLabs a refusé la phrase {i + 1} : {e.code} {e.read()[:300]!r}")
-            print(f"[elevenlabs] phrase {i + 1}/{len(textes)}", file=sys.stderr)
-        wav = os.path.join(dos, f"{i:03d}.wav")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ac", "1", "-ar", str(SR_VOIX), wav], check=True)
-        x, sr = sf.read(wav, dtype="float32")
-        sons.append(nettoyer(x, sr, spec.get("vitesse_theo", 1.05), dos))
-    return sons
-
-def fabriquer_voix(spec, dossier):
-    mode = spec.get("voix", "auto")
-    if mode in ("theo", "pocket", "elevenlabs"):
-        sons = iter(voix_elevenlabs(spec, dossier) if mode == "elevenlabs" else voix_locale(spec, dossier, mode))
-        dire = lambda texte: (next(sons), SR_VOIX)
-    elif mode == "aucune":
-        # Short sans voix : chaque phrase reste à l'écran le temps de la lire (texte + musique)
-        lecture = spec.get("lecture", 0.30)  # secondes par mot
-        dire = lambda texte: (np.zeros(int(SR_VOIX * max(1.6, 0.6 + lecture * len(texte.split()))), np.float32), SR_VOIX)
-    else:
-        from kokoro_onnx import Kokoro
-        modele = os.environ.get("KOKORO_DIR", "/home/claude/tts")
-        k = Kokoro(os.path.join(modele, "kokoro-v1.0.onnx"), os.path.join(modele, "voices-v1.0.bin"))
-        dire = lambda texte: k.create(texte, voice="ff_siwis", speed=spec.get("vitesse", 1.12), lang="fr-fr")
-    morceaux = [np.zeros(int(DEBUT * SR_VOIX), np.float32)]
+# ---------------------------------------------------------------- minutage
+def minuter(spec):
+    # chaque scène a une liste "phrases" (= ses temps forts). Chaque temps dure "duree" secondes
+    # (1,8 s par défaut) : c'est le moment où l'élément lié apparaît, et le temps laissé pour le lire.
     t = DEBUT
     for sc in spec["scenes"]:
         sc["_debut"] = t
-        for j, ph in enumerate(sc["phrases"]):
-            s, sr = dire(ph["texte"] if mode == "aucune" else ph.get("dit", ph["texte"]))
-            s = s.astype(np.float32)
-            pause = PAUSE_SCENE if j == len(sc["phrases"]) - 1 else PAUSE
-            ph["_debut"], ph["_duree"] = t, len(s) / sr
-            morceaux += [s, np.zeros(int(pause * SR_VOIX), np.float32)]
-            t += len(s) / sr + pause
+        for ph in sc["phrases"]:
+            d = float(ph.get("duree", spec.get("duree_temps", 1.8)))
+            ph["_debut"], ph["_duree"] = t, d
+            t += d
+        t += PAUSE_SCENE
         sc["_fin"] = t
-    voix = np.concatenate(morceaux)
-    voix = voix / max(1e-6, np.max(np.abs(voix))) * 0.9
-    sf.write(os.path.join(dossier, "voix.wav"), voix, SR_VOIX)
-    spec["scenes"][-1]["_fin"] = t + 1.2
-    return t + 1.2
+    spec["scenes"][-1]["_fin"] = t + 1.0
+    return t + 1.0
 
 # ---------------------------------------------------------------- dessin
 _c = {}
@@ -390,7 +274,7 @@ def scene_frise(img, sc, t):
         d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=col + (255,))
         fa = int(255 * k); dx = 40 * (1 - k)
         d.text((x + 60 + dx, y - 62), str(e["date"]), font=anton(64), fill=col + (fa,))
-        f = police_qui_rentre(e["texte"], lambda s_: mont(s_, "Bold"), 44, 760)
+        f = police_qui_rentre(e["texte"], lambda s_: mont(s_, "Bold"), 50, 780)
         d.text((x + 60 + dx, y + 14), e["texte"], font=f, fill=c("blanc") + (fa,))
 
 TYPES = {"titre": scene_titre, "joueur": scene_joueur, "frise": scene_frise, "score": scene_score, "stat": scene_stat, "barres": scene_barres, "cta": scene_cta}
@@ -410,7 +294,7 @@ def rendu_scene(base, sc, t):
         y = 870 if sc["type"] == "score" else 1300
         clair = tp.get("couleur", "rouge") in ("blanc", "or", "gris")
         etiquette(img, tp["texte"], W // 2, y, anton(76), c(tp.get("couleur", "rouge")), BLEU_BAS if clair else c("blanc"),
-                  eb((t - t_phrase(sc, tp.get("phrase", 0), tp.get("delai", 0.4))) / 0.3), angle=-5)
+                  eb((t - t_phrase(sc, tp.get("phrase", 0), tp.get("delai", 0.4))) / 0.3))
     return img
 
 def camera(img, base, echelle, dy):
@@ -421,47 +305,9 @@ def camera(img, base, echelle, dy):
         zw, zh = int(W * echelle), int((H - HAUT_FIXE) * echelle)
         zone = zone.resize((zw, zh), Image.BILINEAR)
         zone = zone.crop(((zw - W) // 2, (zh - (H - HAUT_FIXE)) // 2, (zw - W) // 2 + W, (zh - (H - HAUT_FIXE)) // 2 + H - HAUT_FIXE))
+    dy = dy + DECALAGE
     out.paste(zone.crop((0, max(0, -int(dy)), W, H - HAUT_FIXE - max(0, int(dy)))), (0, HAUT_FIXE + max(0, int(dy))))
     return out
-
-def sous_titre(img, spec, sc, t):
-    # sous-titres mot à mot : le mot prononcé s'allume en or
-    ph = next((p for p in sc["phrases"] if p["_debut"] - 0.05 <= t < p["_debut"] + p["_duree"] + 0.15), None)
-    if ph is None:
-        return
-    mots = []
-    for m in ph["texte"].split():
-        # la ponctuation isolée (« ! », « ? », « : ») reste collée au mot d'avant
-        if mots and all(ch in "!?:;…»" for ch in m):
-            mots[-1] += "\u00a0" + m
-        else:
-            mots.append(m)
-    if not mots:
-        return
-    poids = [len(m) + 2 for m in mots]; tot = sum(poids)
-    avance = (t - ph["_debut"]) / max(0.1, ph["_duree"])
-    cumul, actif = 0, len(mots) - 1
-    for i, p in enumerate(poids):
-        cumul += p
-        if avance < cumul / tot:
-            actif = i; break
-    f = mont(58 if spec.get("voix") == "aucune" else 50, "ExtraBold"); d = ImageDraw.Draw(img)
-    esp = d.textlength(" ", font=f); lignes, cur, lg = [], [], 0
-    for i, m in enumerate(mots):
-        w = d.textlength(m, font=f)
-        if cur and lg + esp + w > 920:
-            lignes.append(cur); cur, lg = [], 0
-        cur.append((i, m, w)); lg += (esp if len(cur) > 1 else 0) + w
-    lignes.append(cur)
-    a = eo((t - ph["_debut"] + 0.05) / 0.15)
-    y = 1600 - (len(lignes) - 1) * 36
-    for li in lignes:
-        larg = sum(w for _, _, w in li) + esp * (len(li) - 1); x = W / 2 - larg / 2
-        for i, m, w in li:
-            col = c("or") if i == actif else c("blanc")
-            d.text((x, y + 12 * (1 - a)), m, font=f, fill=col, stroke_width=6, stroke_fill=BLEU_BAS)
-            x += w + esp
-        y += 72
 
 def frame(spec, base, t):
     scs = spec["scenes"]
@@ -483,9 +329,7 @@ def frame(spec, base, t):
     if st:
         meme = i > 0 and scs[i - 1].get("surtitre", "") == st
         a = 1 if (meme or i == 0) else eo(u / 0.4)
-        zoom(img, st, W // 2, 300, mont(38, "Bold"), c("gris"), 1, a)
-    if spec.get("sous_titres", True):
-        sous_titre(img, spec, sc, t)
+        zoom(img, st, W // 2, 300 + DECALAGE - 40, mont(38, "Bold"), c("gris"), 1, a)
     fl = sc.get("flash_phrase")
     if fl is not None:
         tf = t_phrase(sc, fl, sc.get("flash_delai", 0.8))
@@ -516,7 +360,7 @@ def whooshs(spec, total, chemin):
 def main(chemin, dossier):
     spec = json.load(open(chemin, encoding="utf-8"))
     os.makedirs(dossier, exist_ok=True)
-    total = fabriquer_voix(spec, dossier)
+    total = minuter(spec)
     subprocess.run([sys.executable, os.path.join(ICI, "beat.py"), str(total), os.path.join(dossier, "beat.wav")], check=True)
     base = fond()
     tmp = os.path.join(dossier, "video_tmp.mp4")
@@ -527,18 +371,13 @@ def main(chemin, dossier):
         p.stdin.write(frame(spec, base, f / FPS).tobytes())
     p.stdin.close()
     assert p.wait() == 0
-    v, b = os.path.join(dossier, "voix.wav"), os.path.join(dossier, "beat.wav")
+    b = os.path.join(dossier, "beat.wav")
     mix = os.path.join(dossier, "mix.wav")
-    # voix plus claire : moins de grave étouffé, plus de présence, niveau régulier
-    clarte = spec.get("filtre_voix", CLARTE if spec.get("voix", "auto") in ("pocket", "theo", "elevenlabs") else "")
-    clarte = clarte + "," if clarte else ""
     wh = os.path.join(dossier, "whoosh.wav")
     whooshs(spec, total, wh)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", v, "-i", b, "-i", wh, "-filter_complex",
-                    f"[0:a]aresample=48000,{clarte}pan=stereo|c0=c0|c1=c0,volume=1.6,apad=whole_dur={total},asplit=2[v][sc];"
-                    f"[1:a]volume={0.95 if spec.get('voix') == 'aucune' else 0.5},afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1.3):.2f}:d=1.3[b];"
-                    "[b][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[bd];"
-                    "[2:a]volume=0.8[w];[bd][v][w]amix=inputs=3:normalize=0,alimiter=limit=0.95[a]",
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", b, "-i", wh, "-filter_complex",
+                    f"[0:a]volume=0.9,afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1.3):.2f}:d=1.3[b];"
+                    "[1:a]volume=0.8[w];[b][w]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]",
                     "-map", "[a]", "-c:a", "pcm_s16le", mix], check=True)
     nom = spec.get("fichier", "Short") + ".mp4"
     sortie = os.path.join(dossier, nom)
