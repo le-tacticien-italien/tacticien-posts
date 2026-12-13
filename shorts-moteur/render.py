@@ -24,26 +24,66 @@ def c(nom):
     return COUL.get(nom, COUL["blanc"]) if isinstance(nom, str) else tuple(nom)
 
 # ---------------------------------------------------------------- voix off
+def voix_clonee(spec, dossier):
+    # voix de Theo (voix_clone.py, Chatterbox) : toutes les phrases d'un coup, une fois le modèle chargé
+    py = os.environ.get("CHATTERBOX_PY", "/home/claude/cb/bin/python")
+    ref = os.environ.get("VOIX_THEO_REF", "/home/claude/voix_theo/theo_ref.wav")
+    textes = [ph.get("dit", ph["texte"]) for sc in spec["scenes"] for ph in sc["phrases"]]
+    dos = os.path.join(dossier, "phrases_theo"); os.makedirs(dos, exist_ok=True)
+    jp = os.path.join(dossier, "phrases.json"); json.dump(textes, open(jp, "w", encoding="utf-8"), ensure_ascii=False)
+    deja = os.path.join(dos, "textes.json")
+    if not (os.path.exists(deja) and json.load(open(deja, encoding="utf-8")) == textes):
+        subprocess.run([py, os.path.join(ICI, "voix_clone.py"), jp, dos, ref, json.dumps(spec.get("reglages_voix", {}))], check=True)
+        json.dump(textes, open(deja, "w", encoding="utf-8"), ensure_ascii=False)
+    sons = []
+    for i in range(len(textes)):
+        x, sr = sf.read(os.path.join(dos, f"{i:03d}.wav"), dtype="float32")
+        if x.ndim > 1:
+            x = x.mean(1)
+        if sr != SR_VOIX:
+            raise SystemExit("fréquence inattendue")
+        # retire les blancs au début et à la fin de chaque phrase
+        e = np.abs(x) > 0.02 * np.max(np.abs(x))
+        if e.any():
+            i0, i1 = np.argmax(e), len(e) - np.argmax(e[::-1])
+            x = x[max(0, i0 - int(0.03 * sr)): min(len(x), i1 + int(0.08 * sr))]
+        # raccourcit les blancs trop longs à l'intérieur d'une phrase (plus de 0,22 s -> 0,18 s)
+        fen = int(0.02 * sr); n = len(x) // fen
+        if n > 0:
+            seuil = 0.03 * np.max(np.abs(x))
+            calme = [np.max(np.abs(x[j * fen:(j + 1) * fen])) < seuil for j in range(n)]
+            garde, run = [], 0
+            for j in range(n):
+                run = run + 1 if calme[j] else 0
+                if run <= 9:
+                    garde.append(x[j * fen:(j + 1) * fen])
+            x = np.concatenate(garde + [x[n * fen:]])
+        # accélère un peu sans changer la hauteur de la voix
+        v = spec.get("vitesse_theo", 1.12)
+        if abs(v - 1) > 0.01:
+            src, dst = os.path.join(dos, "tmp_in.wav"), os.path.join(dos, "tmp_out.wav")
+            sf.write(src, x, sr)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", f"atempo={v}", dst], check=True)
+            x, _ = sf.read(dst, dtype="float32")
+        sons.append(x)
+    return sons
+
 def fabriquer_voix(spec, dossier):
-    from kokoro_onnx import Kokoro
-    modele = os.environ.get("KOKORO_DIR", "/home/claude/tts")
-    k = Kokoro(os.path.join(modele, "kokoro-v1.0.onnx"), os.path.join(modele, "voices-v1.0.bin"))
-    conv = None
     if spec.get("voix", "auto") == "theo":
-        # voix de Theo : la voix auto est d'abord fabriquée, puis transformée avec sa voix (voix_theo.py)
-        sys.path.insert(0, ICI)
-        from voix_theo import Convertisseur
-        conv = Convertisseur()
+        sons = iter(voix_clonee(spec, dossier))
+        dire = lambda texte: (next(sons), SR_VOIX)
+    else:
+        from kokoro_onnx import Kokoro
+        modele = os.environ.get("KOKORO_DIR", "/home/claude/tts")
+        k = Kokoro(os.path.join(modele, "kokoro-v1.0.onnx"), os.path.join(modele, "voices-v1.0.bin"))
+        dire = lambda texte: k.create(texte, voice="ff_siwis", speed=spec.get("vitesse", 1.12), lang="fr-fr")
     morceaux = [np.zeros(int(DEBUT * SR_VOIX), np.float32)]
     t = DEBUT
     for sc in spec["scenes"]:
         sc["_debut"] = t
         for j, ph in enumerate(sc["phrases"]):
-            dit = ph.get("dit", ph["texte"])
-            s, sr = k.create(dit, voice="ff_siwis", speed=spec.get("vitesse", 1.12), lang="fr-fr")
+            s, sr = dire(ph.get("dit", ph["texte"]))
             s = s.astype(np.float32)
-            if conv is not None:
-                s = conv(s, sr)
             pause = PAUSE_SCENE if j == len(sc["phrases"]) - 1 else PAUSE
             ph["_debut"], ph["_duree"] = t, len(s) / sr
             morceaux += [s, np.zeros(int(pause * SR_VOIX), np.float32)]

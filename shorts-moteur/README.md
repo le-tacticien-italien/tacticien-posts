@@ -27,15 +27,13 @@ Fabrique automatiquement un Short vertical (1080x1920) : animations aux couleurs
 
 ## Voix de Theo
 
-`"voix": "theo"` dans le JSON : la voix auto est transformée pour sonner comme Theo (`voix_theo.py`, méthode kNN-VC, licence MIT).
-Il faut d'abord `bash installer_voix.sh`, et les enregistrements de Theo dans le dossier `/home/claude/voix_theo`
-(ou celui indiqué par la variable `VOIX_THEO`). Ces enregistrements ne doivent jamais être mis dans ce dépôt, qui est public.
+`"voix": "theo"` dans le JSON : la voix est clonée à partir d'un enregistrement de Theo (`voix_clone.py`,
+Chatterbox Multilingual de Resemble AI, licence MIT, en français). Le modèle ajoute un filigrane audio inaudible
+qui signale une voix générée.
+- Installation : `bash installer_voix.sh` (il faut que huggingface.co et *.hf.co soient autorisés dans le réseau de Claude).
+- Référence : un extrait propre d'environ 14 secondes de la voix de Theo, dans `/home/claude/voix_theo/theo_ref.wav`
+  (ou le chemin de la variable `VOIX_THEO_REF`). Cet enregistrement ne doit JAMAIS être mis dans ce dépôt, qui est public.
+- `"vitesse_theo"` (1.12 par défaut) accélère un peu la voix sans changer sa hauteur ; `"reglages_voix"` :
+  {"energie": 0.6, "cfg": 0.4, "temperature": 0.7}.
+- Environ 7 minutes de calcul pour un Short de 40 secondes. Si les phrases n'ont pas changé, la voix déjà faite est réutilisée.
 `"voix": "auto"` (par défaut) garde la voix automatique.
-
-Options valables pour toutes les scènes : `surtitre` (petite ligne grise en haut), `tampon` (étiquette penchée qui apparaît sur une phrase, avec `fin_phrase` pour la faire disparaître), `flash_phrase` (flash blanc au moment fort).
-
-Dans chaque phrase, `texte` est le texte écrit, et `dit` (facultatif) la version phonétique que la voix prononce, pour les noms de joueurs.
-
-Couleurs disponibles : or, bleu, rouge, blanc, vert, gris, violet, orange.
-
-Voir `exemple_frosinone.json` pour un Short complet.

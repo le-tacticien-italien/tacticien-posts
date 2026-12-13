@@ -1,10 +1,10 @@
 #!/bin/bash
-# Installe ce qu'il faut pour parler avec la voix de Theo (kNN-VC, licence MIT). Environ 2 minutes.
+# Installe le clonage de la voix de Theo (Chatterbox Multilingual, Resemble AI, licence MIT). Environ 3 minutes.
+# Il faut que huggingface.co et *.hf.co soient autorisés dans les réglages réseau de Claude.
 set -e
-pip install -q --break-system-packages torch torchaudio 2>/dev/null || pip install -q torch torchaudio
-D="${KNNVC_DIR:-/home/claude/knnvc}"
-mkdir -p "$D" && cd "$D"
-[ -d code ] || git clone -q --depth 1 https://github.com/bshall/knn-vc code
-[ -f WavLM-Large.pt ] || curl -sL -o WavLM-Large.pt https://github.com/bshall/knn-vc/releases/download/v0.1/WavLM-Large.pt
-[ -f prematch_g_02500000.pt ] || curl -sL -o prematch_g_02500000.pt https://github.com/bshall/knn-vc/releases/download/v0.1/prematch_g_02500000.pt
+D="${CHATTERBOX_ENV:-/home/claude/cb}"
+[ -x "$D/bin/python" ] || python3 -m venv "$D"
+"$D/bin/pip" install -q chatterbox-tts "setuptools<81"
+# télécharge le modèle une première fois (environ 3 Go)
+"$D/bin/python" -c "from huggingface_hub import snapshot_download; snapshot_download('ResembleAI/chatterbox')" >/dev/null
 echo "Voix de Theo : installation terminée"
