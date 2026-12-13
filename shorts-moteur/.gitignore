@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# Enregistrements de la voix de Theo : jamais dans ce dépôt public
+*.wav
+*.m4a
+*.mp3
+*.pt
