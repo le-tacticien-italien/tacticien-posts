@@ -1,0 +1,36 @@
+{
+ "fichier": "Short_Frosinone_Inter_4-4",
+ "titre_youtube": "L'Inter était morte à la mi-temps 😳",
+ "description": "Frosinone mène 4-1 contre l'Inter à la pause… et finit à 4-4. Le match le plus fou de la 14e journée, but par but. #SerieA #Inter #Frosinone #CalcioItaliano",
+ "sources": ["https://tg24.sky.it/sport/2026/12/05/serie-a-partite-oggi-risultati-gol-highlights-video"],
+ "scenes": [
+  {"type": "score", "surtitre": "SERIE A  ·  14e JOURNÉE", "equipes": ["FROSINONE", "INTER"], "couleurs": ["or", "bleu"],
+   "score_fixe": [4, 1], "tampon": {"texte": "MI-TEMPS", "phrase": 1, "delai": 0},
+   "phrases": [{"texte": "Frosinone mène quatre à un contre l'Inter."}, {"texte": "Et c'est seulement la mi-temps."}]},
+  {"type": "score", "surtitre": "SERIE A  ·  14e JOURNÉE", "equipes": ["FROSINONE", "INTER"], "couleurs": ["or", "bleu"],
+   "tampon": {"texte": "RETOUR EN ARRIÈRE", "couleur": "blanc", "phrase": 0, "delai": 0, "fin_phrase": 1, "fin_delai": 0.9},
+   "flash_phrase": 7, "flash_delai": 1.25,
+   "buts": [
+     {"equipe": 1, "minute": "2'", "minute_num": 2, "buteur": "Ghedjemis", "phrase": 1, "delai": 1.0},
+     {"equipe": 2, "minute": "9'", "minute_num": 9, "buteur": "Thuram", "phrase": 2, "delai": 0.9},
+     {"equipe": 1, "minute": "23'", "minute_num": 23, "buteur": "Oyono", "phrase": 3, "delai": 0.45},
+     {"equipe": 1, "minute": "30'", "minute_num": 30, "buteur": "Bobček", "phrase": 3, "delai": 1.05},
+     {"equipe": 1, "minute": "45+1'", "minute_num": 46, "buteur": "Zerbin", "phrase": 3, "delai": 1.65},
+     {"equipe": 2, "minute": "73'", "minute_num": 73, "buteur": "Esposito", "phrase": 5, "delai": 1.2},
+     {"equipe": 2, "minute": "90'", "minute_num": 90, "buteur": "Luis Henrique", "phrase": 6, "delai": 1.1},
+     {"equipe": 2, "minute": "90+1'", "minute_num": 91, "buteur": "Esposito", "phrase": 7, "delai": 1.25}],
+   "phrases": [
+     {"texte": "Retour en arrière."},
+     {"texte": "Deuxième minute : Ghedjemis ouvre le score.", "dit": "Deuxième minute : Guédjémis ouvre le score."},
+     {"texte": "Neuvième minute : Thuram égalise.", "dit": "Neuvième minute : Turam égalise."},
+     {"texte": "Puis Oyono, Bobček et Zerbin, juste avant la pause.", "dit": "Puis Oyono, Bobtchèk, et Zerbin, juste avant la pause."},
+     {"texte": "Quatre à un. Tout le monde pense que c'est fini."},
+     {"texte": "Soixante-treizième minute : Esposito."},
+     {"texte": "Quatre-vingt-dixième : Luis Henrique.", "dit": "Quatre-vingt-dixième : Louis Enriqué."},
+     {"texte": "Et une minute plus tard… encore Esposito !"}]},
+  {"type": "stat", "grand": "3 BUTS", "sous": "EN 18 MINUTES", "petit": "FROSINONE 4-4 INTER",
+   "phrases": [{"texte": "Trois buts en dix-huit minutes. Quatre partout."}]},
+  {"type": "cta", "ligne1": "TOI, TU AURAIS CRU", "ligne2": "À LA REMONTÉE ?",
+   "phrases": [{"texte": "Toi, tu aurais cru à la remontée ? Dis-le en commentaire."}]}
+ ]
+}
