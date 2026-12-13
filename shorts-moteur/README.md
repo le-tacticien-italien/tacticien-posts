@@ -33,6 +33,15 @@ Options valables pour toutes les scènes : `surtitre` (petite ligne grise en hau
 sur un temps, avec `fin_phrase` pour la faire disparaître), `flash_phrase` (flash blanc au moment fort).
 Textes courts : ce qui est écrit doit se lire en une seconde.
 
+## Visuels faits maison (jamais de photo ni de vrai logo)
+
+- `"clubs"` (au niveau du Short) : `{"UDINESE": {"couleurs": ["blanc", "noir"], "lettre": "U"}}`. Chaque club déclaré
+  a un écusson générique (bouclier à bandes à ses couleurs + initiale) au-dessus de son nom dans la scène `score`.
+- `"ecusson": "UDINESE"` sur une scène `stat` ou `cta` : affiche cet écusson au-dessus.
+- `"maillot": {"couleurs": [..], "nom": "ZANIOLO", "numero": 10}` sur une scène `joueur` : maillot dessiné vu de dos
+  (le numéro seulement s'il est vérifié).
+Ne jamais ajouter de photo de joueur ni de vrai logo de club.
+
 ## Montage
 
 - Transitions automatiques entre les scènes (l'ancienne part vers le haut, la nouvelle arrive par le bas), avec un petit souffle sonore.

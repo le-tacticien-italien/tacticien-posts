@@ -15,7 +15,8 @@ MONT = FONTS + "montserrat/Montserrat[wght].ttf"
 BLEU_HAUT, BLEU_BAS = (12, 34, 84), (4, 13, 38)
 COUL = {"blanc": (255, 255, 255), "gris": (170, 185, 215), "or": (245, 196, 66),
         "rouge": (226, 58, 62), "bleu": (90, 170, 255), "vert": (40, 190, 110),
-        "violet": (170, 120, 255), "orange": (255, 140, 50), "fond": BLEU_BAS}
+        "violet": (170, 120, 255), "orange": (255, 140, 50), "noir": (22, 22, 26), "jaune": (250, 210, 40),
+        "bleu_ciel": (120, 190, 235), "bleu_fonce": (20, 50, 130), "grenat": (130, 20, 40), "fond": BLEU_BAS}
 VERT_IT, BLANC_IT, ROUGE_IT = (0, 146, 70), (255, 255, 255), (206, 43, 55)
 PAUSE_SCENE, DEBUT = 0.3, 0.1
 TRANS = 0.42          # durée de la transition entre deux scènes (secondes)
@@ -116,6 +117,83 @@ def t_phrase(sc, i, delai=0.0):
     i = max(0, min(i, len(sc["phrases"]) - 1))
     return sc["phrases"][i]["_debut"] + delai
 
+
+# ---------------------------------------------------------------- visuels faits maison (jamais de vrai logo ni de photo)
+_vis = {}
+def ecusson(couleurs, lettre, taille):
+    # écusson générique : bouclier à bandes verticales aux couleurs du club, initiale au centre
+    cle = ("e", tuple(map(str, couleurs)), lettre, taille)
+    if cle in _vis:
+        return _vis[cle]
+    S = 4; w, h = int(taille * 0.84) * S, taille * S
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    pts = [(0, 0), (w, 0), (w, h * 0.55), (w / 2, h), (0, h * 0.55)]
+    masque = Image.new("L", (w, h), 0); ImageDraw.Draw(masque).polygon(pts, fill=255)
+    bandes = Image.new("RGBA", (w, h)); db = ImageDraw.Draw(bandes)
+    cols = [c(x) for x in couleurs] or [c("blanc")]
+    n = 5 if len(cols) > 1 else 1
+    for i in range(n):
+        db.rectangle([i * w / n, 0, (i + 1) * w / n, h], fill=cols[i % len(cols)] + (255,))
+    im.paste(bandes, (0, 0), masque)
+    d = ImageDraw.Draw(im)
+    d.line(pts + [pts[0]], fill=(255, 255, 255, 255), width=7 * S, joint="curve")
+    # bandeau sombre et initiale
+    by = int(h * 0.30); bh = int(h * 0.30)
+    bande = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(bande).rectangle([0, by, w, by + bh], fill=BLEU_BAS + (235,))
+    im = Image.alpha_composite(im, Image.composite(bande, Image.new("RGBA", (w, h), (0, 0, 0, 0)), masque))
+    f = ImageFont.truetype(ANTON, int(bh * 0.9)); d = ImageDraw.Draw(im)
+    l, tt, r, b = f.getbbox(lettre)
+    d.text((w / 2 - (r - l) / 2 - l, by + bh / 2 - (b - tt) / 2 - tt), lettre, font=f, fill=(255, 255, 255, 255))
+    im = im.resize((w // S, h // S), Image.LANCZOS)
+    _vis[cle] = im
+    return im
+
+def maillot(couleurs, nom, numero, taille):
+    # maillot générique vu de dos : couleur principale, manches de la 2e couleur, nom et numéro
+    cle = ("m", tuple(map(str, couleurs)), nom, str(numero), taille)
+    if cle in _vis:
+        return _vis[cle]
+    S = 4; w = h = taille * S
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    c1 = c(couleurs[0]); c2 = c(couleurs[1]) if len(couleurs) > 1 else c1
+    u = w / 100
+    corps = [(28 * u, 8 * u), (40 * u, 4 * u), (60 * u, 4 * u), (72 * u, 8 * u), (74 * u, 96 * u), (26 * u, 96 * u)]
+    mg = [(28 * u, 8 * u), (6 * u, 22 * u), (13 * u, 40 * u), (27 * u, 33 * u)]
+    md = [(72 * u, 8 * u), (94 * u, 22 * u), (87 * u, 40 * u), (73 * u, 33 * u)]
+    for poly, col in ((mg, c2), (md, c2), (corps, c1)):
+        d.polygon(poly, fill=col + (255,))
+    for poly in (mg, md, corps):
+        d.line(poly + [poly[0]], fill=(255, 255, 255, 255), width=3 * S, joint="curve")
+    d.arc([40 * u, -2 * u, 60 * u, 10 * u], 0, 180, fill=c2 + (255,), width=3 * S)
+    clair = sum(c1) > 450
+    tc = BLEU_BAS if clair else (255, 255, 255)
+    if nom:
+        f = ImageFont.truetype(ANTON, int(12 * u))
+        while f.getbbox(nom)[2] - f.getbbox(nom)[0] > 42 * u and f.size > 4 * u:
+            f = ImageFont.truetype(ANTON, f.size - S)
+        l, tt, r, b = f.getbbox(nom)
+        d.text((50 * u - (r - l) / 2 - l, 20 * u - tt), nom, font=f, fill=tc + (255,))
+    if numero not in (None, ""):
+        f = ImageFont.truetype(ANTON, int(44 * u)); txt = str(numero)
+        l, tt, r, b = f.getbbox(txt)
+        d.text((50 * u - (r - l) / 2 - l, 38 * u - tt), txt, font=f, fill=tc + (255,))
+    im = im.resize((taille, taille), Image.LANCZOS)
+    _vis[cle] = im
+    return im
+
+def coller(base, vis, cx, cy, k=1.0):
+    # colle un visuel centré en (cx, cy), avec une apparition qui grandit (k de 0 à 1)
+    if k <= 0.01:
+        return
+    if abs(k - 1) > 0.01:
+        vis = vis.resize((max(1, int(vis.width * k)), max(1, int(vis.height * k))), Image.LANCZOS)
+    base.paste(vis, (int(cx - vis.width / 2), int(cy - vis.height / 2)), vis)
+
+def club(spec_sc, nom):
+    # infos d'un club dans "clubs" du Short : {"NOM": {"couleurs": [..], "lettre": "U"}}
+    return spec_sc.get("_clubs", {}).get(nom)
+
 # ---------------------------------------------------------------- types de scènes
 # Chaque scène peut avoir "surtitre" (petite ligne grise en haut) et "tampon"
 # ({"texte", "phrase", "couleur"}) : une étiquette penchée qui apparaît sur une phrase.
@@ -142,6 +220,10 @@ def scene_score(img, sc, t):
     e1, e2 = sc["equipes"]
     k = eb((t - sc["_debut"]) / 0.35)
     ys = 620
+    for nomc, x in ((e1, 270), (e2, 810)):
+        cl = club(sc, nomc)
+        if cl:
+            coller(img, ecusson(cl.get("couleurs", ["blanc"]), cl.get("lettre", nomc[:1]), 170), x, ys - 310, k)
     zoom(img, e1, 270, ys - 150, police_qui_rentre(e1, anton, 76, 420), c1, k)
     zoom(img, e2, 810, ys - 150, police_qui_rentre(e2, anton, 76, 420), c2, k)
     buts = [dict(b, _t=t_phrase(sc, b.get("phrase", 0), b.get("delai", 0.8))) for b in sc.get("buts", [])]
@@ -194,7 +276,15 @@ def scene_score(img, sc, t):
             l, _, r, _ = d.textbbox((0, 0), txt, font=f)
             d.text((930 - (r - l) - 30 * (1 - a2), y2), txt, font=f, fill=c2 + (int(255 * a2),)); y2 += 62
 
+def ecusson_scene(img, sc, t, y):
+    # "ecusson": "NOM DU CLUB" (déclaré dans "clubs") -> écusson maison au-dessus du contenu
+    cl = club(sc, sc.get("ecusson", ""))
+    if cl:
+        coller(img, ecusson(cl.get("couleurs", ["blanc"]), cl.get("lettre", sc["ecusson"][:1]), 170), W // 2, y,
+               eb((t - sc["_debut"]) / 0.35))
+
 def scene_stat(img, sc, t):
+    ecusson_scene(img, sc, t, 450)
     # "grand" (gros chiffre ou mot), "sous" (ligne sous le chiffre), "petit" (ligne de contexte)
     zoom(img, sc.get("grand", ""), W // 2, 700, police_qui_rentre(sc.get("grand", ""), anton, 260, 940),
          c(sc.get("couleur", "bleu")), eb((t - sc["_debut"]) / 0.3))
@@ -226,6 +316,7 @@ def scene_barres(img, sc, t):
 
 def scene_cta(img, sc, t):
     u = t - sc["_debut"]
+    ecusson_scene(img, sc, t, 450)
     zoom(img, sc.get("ligne1", ""), W // 2, 660, police_qui_rentre(sc.get("ligne1", ""), anton, 110, 940), c("blanc"), eb(u / 0.3))
     zoom(img, sc.get("ligne2", ""), W // 2, 820, police_qui_rentre(sc.get("ligne2", ""), anton, 110, 940), c("or"), eb((u - 0.25) / 0.3))
     puls = 1 + 0.04 * math.sin(max(0, u - 1.2) * 6)
@@ -237,14 +328,18 @@ def scene_joueur(img, sc, t):
     # carte d'un joueur : "nom" (gros), "prenom" (au-dessus), "infos" (ligne sous le nom, ex. "DÉFENSEUR  ·  JUVENTUS"),
     # "chiffres": [{"valeur", "label", "phrase", "delai"}] (3 max), "couleur" (couleur du nom)
     u = t - sc["_debut"]
-    zoom(img, sc.get("prenom", ""), W // 2, 520, police_qui_rentre(sc.get("prenom", ""), anton, 90, 940), c("blanc"), eb(u / 0.3))
-    zoom(img, sc.get("nom", ""), W // 2, 690, police_qui_rentre(sc.get("nom", ""), anton, 210, 960),
+    # "maillot": {"couleurs": [..], "nom": "ZANIOLO", "numero": 10} -> maillot dessiné au-dessus, le reste descend
+    mo = sc.get("maillot"); Y = 190 if mo else 0
+    if mo:
+        coller(img, maillot(mo.get("couleurs", ["bleu", "blanc"]), mo.get("nom", ""), mo.get("numero"), 340), W // 2, 440, eb(u / 0.35))
+    zoom(img, sc.get("prenom", ""), W // 2, 520 + Y, police_qui_rentre(sc.get("prenom", ""), anton, 90, 940), c("blanc"), eb(u / 0.3))
+    zoom(img, sc.get("nom", ""), W // 2, 690 + Y, police_qui_rentre(sc.get("nom", ""), anton, 210, 960),
          c(sc.get("couleur", "or")), eb((u - 0.12) / 0.32))
     d = ImageDraw.Draw(img, "RGBA")
     a = eo((u - 0.4) / 0.4); lw = int(300 * a)
     for i, col in enumerate((VERT_IT, BLANC_IT, ROUGE_IT)):
-        d.rectangle([W // 2 - lw + i * 2 * lw // 3, 830, W // 2 - lw + (i + 1) * 2 * lw // 3, 840], fill=col + (255,))
-    zoom(img, sc.get("infos", ""), W // 2, 900, police_qui_rentre(sc.get("infos", ""), mont, 46, 940), c("gris"), 1, eo((u - 0.5) / 0.3))
+        d.rectangle([W // 2 - lw + i * 2 * lw // 3, 830 + Y, W // 2 - lw + (i + 1) * 2 * lw // 3, 840 + Y], fill=col + (255,))
+    zoom(img, sc.get("infos", ""), W // 2, 900 + Y, police_qui_rentre(sc.get("infos", ""), mont, 46, 940), c("gris"), 1, eo((u - 0.5) / 0.3))
     ch = sc.get("chiffres", [])[:3]
     for i, it in enumerate(ch):
         t0 = t_phrase(sc, it.get("phrase", 0), it.get("delai", 0.6 + 0.3 * i))
@@ -252,8 +347,8 @@ def scene_joueur(img, sc, t):
         if k <= 0.01:
             continue
         cx = W // 2 + (i - (len(ch) - 1) / 2) * 330
-        zoom(img, str(it["valeur"]), cx, 1090, police_qui_rentre(str(it["valeur"]), anton, 130, 300), c(it.get("couleur", "bleu")), k)
-        zoom(img, it.get("label", ""), cx, 1200, police_qui_rentre(it.get("label", ""), mont, 34, 300), c("blanc"), 1, min(1, k))
+        zoom(img, str(it["valeur"]), cx, 1090 + Y, police_qui_rentre(str(it["valeur"]), anton, 130, 300), c(it.get("couleur", "bleu")), k)
+        zoom(img, it.get("label", ""), cx, 1200 + Y, police_qui_rentre(it.get("label", ""), mont, 34, 300), c("blanc"), 1, min(1, k))
 
 def scene_frise(img, sc, t):
     # parcours en dates : "titre", "etapes": [{"date", "texte", "couleur", "phrase", "delai"}] (5 max)
@@ -329,7 +424,7 @@ def frame(spec, base, t):
     if st:
         meme = i > 0 and scs[i - 1].get("surtitre", "") == st
         a = 1 if (meme or i == 0) else eo(u / 0.4)
-        zoom(img, st, W // 2, 300 + DECALAGE - 40, mont(38, "Bold"), c("gris"), 1, a)
+        zoom(img, st, W // 2, 320, mont(38, "Bold"), c("gris"), 1, a)
     fl = sc.get("flash_phrase")
     if fl is not None:
         tf = t_phrase(sc, fl, sc.get("flash_delai", 0.8))
@@ -361,6 +456,8 @@ def main(chemin, dossier):
     spec = json.load(open(chemin, encoding="utf-8"))
     os.makedirs(dossier, exist_ok=True)
     total = minuter(spec)
+    for sc in spec["scenes"]:
+        sc["_clubs"] = spec.get("clubs", {})
     subprocess.run([sys.executable, os.path.join(ICI, "beat.py"), str(total), os.path.join(dossier, "beat.wav")], check=True)
     base = fond()
     tmp = os.path.join(dossier, "video_tmp.mp4")
