@@ -15,6 +15,22 @@ Fabrique automatiquement un Short vertical (1080x1920) : animations aux couleurs
 - `stat` : un gros chiffre (`grand`), une ligne dessous (`sous`) et une ligne de contexte (`petit`).
 - `barres` : un classement de 6 lignes maximum (`titre`, `items` avec label et valeur, `unite`).
 - `cta` : la fin avec la question et le bouton "DIS-LE EN COMMENTAIRE".
+- `joueur` : carte d'un joueur (`prenom`, `nom`, `infos`, et jusqu'à 3 `chiffres` {valeur, label, phrase}).
+- `frise` : le parcours en dates (`titre`, `etapes` : {date, texte, couleur, phrase}, 5 maximum). Idéal pour raconter une histoire.
+
+## Montage
+
+- Transitions automatiques entre les scènes (l'ancienne part vers le haut, la nouvelle arrive par le bas), avec un petit souffle sonore.
+- Zoom lent permanent pendant chaque scène, pour que l'image ne soit jamais figée.
+- Sous-titres mot à mot en bas de l'écran (le mot prononcé s'allume en or). `"sous_titres": false` pour les enlever.
+- Le beat démarre et s'arrête en fondu. `minutage.json` donne le début et la fin de chaque scène.
+
+## Voix de Theo
+
+`"voix": "theo"` dans le JSON : la voix auto est transformée pour sonner comme Theo (`voix_theo.py`, méthode kNN-VC, licence MIT).
+Il faut d'abord `bash installer_voix.sh`, et les enregistrements de Theo dans le dossier `/home/claude/voix_theo`
+(ou celui indiqué par la variable `VOIX_THEO`). Ces enregistrements ne doivent jamais être mis dans ce dépôt, qui est public.
+`"voix": "auto"` (par défaut) garde la voix automatique.
 
 Options valables pour toutes les scènes : `surtitre` (petite ligne grise en haut), `tampon` (étiquette penchée qui apparaît sur une phrase, avec `fin_phrase` pour la faire disparaître), `flash_phrase` (flash blanc au moment fort).
 

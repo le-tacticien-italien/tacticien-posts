@@ -16,7 +16,9 @@ COUL = {"blanc": (255, 255, 255), "gris": (170, 185, 215), "or": (245, 196, 66),
         "rouge": (226, 58, 62), "bleu": (90, 170, 255), "vert": (40, 190, 110),
         "violet": (170, 120, 255), "orange": (255, 140, 50), "fond": BLEU_BAS}
 VERT_IT, BLANC_IT, ROUGE_IT = (0, 146, 70), (255, 255, 255), (206, 43, 55)
-SR_VOIX, PAUSE, DEBUT = 24000, 0.28, 0.15
+SR_VOIX, PAUSE, PAUSE_SCENE, DEBUT = 24000, 0.22, 0.42, 0.15
+TRANS = 0.42          # durée de la transition entre deux scènes (secondes)
+HAUT_FIXE = 200       # au-dessus de cette ligne (drapeau + nom de la chaîne), rien ne bouge
 
 def c(nom):
     return COUL.get(nom, COUL["blanc"]) if isinstance(nom, str) else tuple(nom)
@@ -26,16 +28,26 @@ def fabriquer_voix(spec, dossier):
     from kokoro_onnx import Kokoro
     modele = os.environ.get("KOKORO_DIR", "/home/claude/tts")
     k = Kokoro(os.path.join(modele, "kokoro-v1.0.onnx"), os.path.join(modele, "voices-v1.0.bin"))
+    conv = None
+    if spec.get("voix", "auto") == "theo":
+        # voix de Theo : la voix auto est d'abord fabriquée, puis transformée avec sa voix (voix_theo.py)
+        sys.path.insert(0, ICI)
+        from voix_theo import Convertisseur
+        conv = Convertisseur()
     morceaux = [np.zeros(int(DEBUT * SR_VOIX), np.float32)]
     t = DEBUT
     for sc in spec["scenes"]:
         sc["_debut"] = t
-        for ph in sc["phrases"]:
+        for j, ph in enumerate(sc["phrases"]):
             dit = ph.get("dit", ph["texte"])
             s, sr = k.create(dit, voice="ff_siwis", speed=spec.get("vitesse", 1.12), lang="fr-fr")
+            s = s.astype(np.float32)
+            if conv is not None:
+                s = conv(s, sr)
+            pause = PAUSE_SCENE if j == len(sc["phrases"]) - 1 else PAUSE
             ph["_debut"], ph["_duree"] = t, len(s) / sr
-            morceaux += [s.astype(np.float32), np.zeros(int(PAUSE * SR_VOIX), np.float32)]
-            t += len(s) / sr + PAUSE
+            morceaux += [s, np.zeros(int(pause * SR_VOIX), np.float32)]
+            t += len(s) / sr + pause
         sc["_fin"] = t
     voix = np.concatenate(morceaux)
     voix = voix / np.max(np.abs(voix)) * 0.9
@@ -235,7 +247,51 @@ def scene_cta(img, sc, t):
               eb((u - 0.9) / 0.3) * puls)
     zoom(img, sc.get("petit", "Abonne-toi pour le calcio en data"), W // 2, 1200, mont(40, "SemiBold"), c("gris"), 1, eo((u - 1.5) / 0.4))
 
-TYPES = {"titre": scene_titre, "score": scene_score, "stat": scene_stat, "barres": scene_barres, "cta": scene_cta}
+def scene_joueur(img, sc, t):
+    # carte d'un joueur : "nom" (gros), "prenom" (au-dessus), "infos" (ligne sous le nom, ex. "DÉFENSEUR  ·  JUVENTUS"),
+    # "chiffres": [{"valeur", "label", "phrase", "delai"}] (3 max), "couleur" (couleur du nom)
+    u = t - sc["_debut"]
+    zoom(img, sc.get("prenom", ""), W // 2, 520, police_qui_rentre(sc.get("prenom", ""), anton, 90, 940), c("blanc"), eb(u / 0.3))
+    zoom(img, sc.get("nom", ""), W // 2, 690, police_qui_rentre(sc.get("nom", ""), anton, 210, 960),
+         c(sc.get("couleur", "or")), eb((u - 0.12) / 0.32))
+    d = ImageDraw.Draw(img, "RGBA")
+    a = eo((u - 0.4) / 0.4); lw = int(300 * a)
+    for i, col in enumerate((VERT_IT, BLANC_IT, ROUGE_IT)):
+        d.rectangle([W // 2 - lw + i * 2 * lw // 3, 830, W // 2 - lw + (i + 1) * 2 * lw // 3, 840], fill=col + (255,))
+    zoom(img, sc.get("infos", ""), W // 2, 900, police_qui_rentre(sc.get("infos", ""), mont, 46, 940), c("gris"), 1, eo((u - 0.5) / 0.3))
+    ch = sc.get("chiffres", [])[:3]
+    for i, it in enumerate(ch):
+        t0 = t_phrase(sc, it.get("phrase", 0), it.get("delai", 0.6 + 0.3 * i))
+        k = eb((t - t0) / 0.32)
+        if k <= 0.01:
+            continue
+        cx = W // 2 + (i - (len(ch) - 1) / 2) * 330
+        zoom(img, str(it["valeur"]), cx, 1090, police_qui_rentre(str(it["valeur"]), anton, 130, 300), c(it.get("couleur", "bleu")), k)
+        zoom(img, it.get("label", ""), cx, 1200, police_qui_rentre(it.get("label", ""), mont, 34, 300), c("blanc"), 1, min(1, k))
+
+def scene_frise(img, sc, t):
+    # parcours en dates : "titre", "etapes": [{"date", "texte", "couleur", "phrase", "delai"}] (5 max)
+    d = ImageDraw.Draw(img, "RGBA")
+    zoom(img, sc.get("titre", ""), W // 2, 440, police_qui_rentre(sc.get("titre", ""), anton, 100, 940),
+         c(sc.get("couleur_titre", "or")), eb((t - sc["_debut"]) / 0.35))
+    et = sc["etapes"][:5]
+    x, y0, pas = 170, 600, 190
+    vus = [i for i, e in enumerate(et) if t >= t_phrase(sc, e.get("phrase", i), e.get("delai", 0.2))]
+    if vus:
+        dern = vus[-1]; t0 = t_phrase(sc, et[dern].get("phrase", dern), et[dern].get("delai", 0.2))
+        ybas = y0 + pas * (dern - 1) + pas * eo((t - t0) / 0.4) if dern > 0 else y0
+        d.line([(x, y0), (x, ybas)], fill=(255, 255, 255, 120), width=6)
+    for i in vus:
+        e = et[i]; t0 = t_phrase(sc, e.get("phrase", i), e.get("delai", 0.2))
+        k = eo((t - t0) / 0.35); y = y0 + i * pas; col = c(e.get("couleur", "or"))
+        rr = 22 * eb((t - t0) / 0.3)
+        d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=col + (255,))
+        fa = int(255 * k); dx = 40 * (1 - k)
+        d.text((x + 60 + dx, y - 62), str(e["date"]), font=anton(64), fill=col + (fa,))
+        f = police_qui_rentre(e["texte"], lambda s_: mont(s_, "Bold"), 44, 760)
+        d.text((x + 60 + dx, y + 14), e["texte"], font=f, fill=c("blanc") + (fa,))
+
+TYPES = {"titre": scene_titre, "joueur": scene_joueur, "frise": scene_frise, "score": scene_score, "stat": scene_stat, "barres": scene_barres, "cta": scene_cta}
 
 def tampon_actif(sc, t):
     # le tampon s'affiche à partir de sa phrase, et disparaît au début de "fin_phrase" si elle est donnée
@@ -244,23 +300,115 @@ def tampon_actif(sc, t):
         return False
     return "fin_phrase" not in tp or t < t_phrase(sc, tp["fin_phrase"], tp.get("fin_delai", 0.0))
 
-def frame(spec, base, t):
+def rendu_scene(base, sc, t):
     img = base.copy()
-    sc = next((s for s in spec["scenes"] if s["_debut"] <= t < s["_fin"]), spec["scenes"][-1])
-    if sc.get("surtitre"):
-        zoom(img, sc["surtitre"], W // 2, 300, mont(38, "Bold"), c("gris"), 1, 1)
     TYPES[sc["type"]](img, sc, t)
     tp = sc.get("tampon")
     if tampon_actif(sc, t):
         y = 870 if sc["type"] == "score" else 1300
-        etiquette(img, tp["texte"], W // 2, y, anton(76), c(tp.get("couleur", "rouge")), c("blanc"),
+        clair = tp.get("couleur", "rouge") in ("blanc", "or", "gris")
+        etiquette(img, tp["texte"], W // 2, y, anton(76), c(tp.get("couleur", "rouge")), BLEU_BAS if clair else c("blanc"),
                   eb((t - t_phrase(sc, tp.get("phrase", 0), tp.get("delai", 0.4))) / 0.3), angle=-5)
+    return img
+
+def camera(img, base, echelle, dy):
+    # zoom lent + glissement vertical de la zone de contenu, le haut (drapeau, nom de la chaîne) reste fixe
+    out = base.copy()
+    zone = img.crop((0, HAUT_FIXE, W, H))
+    if abs(echelle - 1) > 0.002:
+        zw, zh = int(W * echelle), int((H - HAUT_FIXE) * echelle)
+        zone = zone.resize((zw, zh), Image.BILINEAR)
+        zone = zone.crop(((zw - W) // 2, (zh - (H - HAUT_FIXE)) // 2, (zw - W) // 2 + W, (zh - (H - HAUT_FIXE)) // 2 + H - HAUT_FIXE))
+    out.paste(zone.crop((0, max(0, -int(dy)), W, H - HAUT_FIXE - max(0, int(dy)))), (0, HAUT_FIXE + max(0, int(dy))))
+    return out
+
+def sous_titre(img, spec, sc, t):
+    # sous-titres mot à mot : le mot prononcé s'allume en or
+    ph = next((p for p in sc["phrases"] if p["_debut"] - 0.05 <= t < p["_debut"] + p["_duree"] + 0.15), None)
+    if ph is None:
+        return
+    mots = []
+    for m in ph["texte"].split():
+        # la ponctuation isolée (« ! », « ? », « : ») reste collée au mot d'avant
+        if mots and all(ch in "!?:;…»" for ch in m):
+            mots[-1] += "\u00a0" + m
+        else:
+            mots.append(m)
+    if not mots:
+        return
+    poids = [len(m) + 2 for m in mots]; tot = sum(poids)
+    avance = (t - ph["_debut"]) / max(0.1, ph["_duree"])
+    cumul, actif = 0, len(mots) - 1
+    for i, p in enumerate(poids):
+        cumul += p
+        if avance < cumul / tot:
+            actif = i; break
+    f = mont(50, "ExtraBold"); d = ImageDraw.Draw(img)
+    esp = d.textlength(" ", font=f); lignes, cur, lg = [], [], 0
+    for i, m in enumerate(mots):
+        w = d.textlength(m, font=f)
+        if cur and lg + esp + w > 920:
+            lignes.append(cur); cur, lg = [], 0
+        cur.append((i, m, w)); lg += (esp if len(cur) > 1 else 0) + w
+    lignes.append(cur)
+    a = eo((t - ph["_debut"] + 0.05) / 0.15)
+    y = 1600 - (len(lignes) - 1) * 36
+    for li in lignes:
+        larg = sum(w for _, _, w in li) + esp * (len(li) - 1); x = W / 2 - larg / 2
+        for i, m, w in li:
+            col = c("or") if i == actif else c("blanc")
+            d.text((x, y + 12 * (1 - a)), m, font=f, fill=col, stroke_width=6, stroke_fill=BLEU_BAS)
+            x += w + esp
+        y += 72
+
+def frame(spec, base, t):
+    scs = spec["scenes"]
+    i = next((j for j, s in enumerate(scs) if s["_debut"] <= t < s["_fin"]), len(scs) - 1)
+    sc = scs[i]
+    dur = max(0.5, sc["_fin"] - sc["_debut"]); p = (t - sc["_debut"]) / dur
+    img = camera(rendu_scene(base, sc, t), base, 1 + 0.035 * p, 0)
+    u = t - sc["_debut"]
+    if i > 0 and u < TRANS:
+        # transition : l'ancienne scène part vers le haut, la nouvelle arrive par le bas
+        pr = scs[i - 1]; k = eo(u / TRANS)
+        ancienne = camera(rendu_scene(base, pr, t), base, 1.035 + 0.04 * k, -220 * k)
+        nouvelle = camera(rendu_scene(base, sc, t), base, 1.0 + 0.06 * (1 - k), 260 * (1 - k))
+        # l'ancienne s'efface dans la première moitié, la nouvelle apparaît ensuite : pas de mélange illisible
+        ancienne = Image.blend(base, ancienne, max(0.0, 1 - u / (TRANS * 0.45)))
+        img = Image.blend(ancienne, nouvelle, eo((u - TRANS * 0.4) / (TRANS * 0.6)))
+    d = ImageDraw.Draw(img)
+    st = sc.get("surtitre", "")
+    if st:
+        meme = i > 0 and scs[i - 1].get("surtitre", "") == st
+        a = 1 if (meme or i == 0) else eo(u / 0.4)
+        zoom(img, st, W // 2, 300, mont(38, "Bold"), c("gris"), 1, a)
+    if spec.get("sous_titres", True):
+        sous_titre(img, spec, sc, t)
     fl = sc.get("flash_phrase")
     if fl is not None:
         tf = t_phrase(sc, fl, sc.get("flash_delai", 0.8))
         if tf <= t < tf + 0.25:
             img = Image.blend(img, Image.new("RGB", (W, H), (255, 255, 255)), 0.6 * (1 - (t - tf) / 0.25))
     return img
+
+def whooshs(spec, total, chemin):
+    # petit souffle à chaque changement de scène, pour lier les scènes à l'oreille
+    sr = 48000; n = int(total * sr); out = np.zeros(n, np.float32)
+    rng = np.random.default_rng(3)
+    for sc in spec["scenes"][1:]:
+        L = int(0.5 * sr); bruit = rng.standard_normal(L).astype(np.float32)
+        x = np.linspace(0, 1, L)
+        env = np.sin(np.pi * x) ** 2
+        # filtre passe-bas qui s'ouvre puis se referme
+        alpha = 0.02 + 0.25 * np.sin(np.pi * x)
+        y = np.zeros(L, np.float32); acc = 0.0
+        for j in range(L):
+            acc += alpha[j] * (bruit[j] - acc); y[j] = acc
+        y = y * env; y = y / (np.max(np.abs(y)) + 1e-9) * 0.35
+        d0 = int((sc["_debut"] - 0.3) * sr)
+        if 0 <= d0 < n:
+            out[d0:d0 + L] += y[: n - d0]
+    sf.write(chemin, np.stack([out, out], 1), sr)
 
 # ---------------------------------------------------------------- assemblage
 def main(chemin, dossier):
@@ -279,10 +427,14 @@ def main(chemin, dossier):
     assert p.wait() == 0
     v, b = os.path.join(dossier, "voix.wav"), os.path.join(dossier, "beat.wav")
     mix = os.path.join(dossier, "mix.wav")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", v, "-i", b, "-filter_complex",
+    wh = os.path.join(dossier, "whoosh.wav")
+    whooshs(spec, total, wh)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", v, "-i", b, "-i", wh, "-filter_complex",
                     f"[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0,volume=1.6,apad=whole_dur={total},asplit=2[v][sc];"
-                    "[1:a]volume=0.5[b];[b][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[bd];"
-                    "[bd][v]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]", "-map", "[a]", "-c:a", "pcm_s16le", mix], check=True)
+                    f"[1:a]volume=0.5,afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1.3):.2f}:d=1.3[b];"
+                    "[b][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[bd];"
+                    "[2:a]volume=0.8[w];[bd][v][w]amix=inputs=3:normalize=0,alimiter=limit=0.95[a]",
+                    "-map", "[a]", "-c:a", "pcm_s16le", mix], check=True)
     nom = spec.get("fichier", "Short") + ".mp4"
     sortie = os.path.join(dossier, nom)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-i", mix, "-map", "0:v", "-map", "1:a",
@@ -291,6 +443,8 @@ def main(chemin, dossier):
     # images de contrôle : milieu de chaque scène
     for i, sc in enumerate(spec["scenes"]):
         frame(spec, base, (sc["_debut"] + sc["_fin"]) / 2 + 0.6).resize((360, 640)).save(os.path.join(dossier, f"controle_{i}.png"))
+    json.dump([{"scene": i, "type": sc["type"], "debut": round(sc["_debut"], 2), "fin": round(sc["_fin"], 2)}
+               for i, sc in enumerate(spec["scenes"])], open(os.path.join(dossier, "minutage.json"), "w"), indent=1)
     print("OK", sortie, round(total, 1), "s")
 
 if __name__ == "__main__":
