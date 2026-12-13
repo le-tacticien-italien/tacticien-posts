@@ -25,15 +25,16 @@ Fabrique automatiquement un Short vertical (1080x1920) : animations aux couleurs
 - Sous-titres mot à mot en bas de l'écran (le mot prononcé s'allume en or). `"sous_titres": false` pour les enlever.
 - Le beat démarre et s'arrête en fondu. `minutage.json` donne le début et la fin de chaque scène.
 
-## Voix de Theo
+## Voix
 
-`"voix": "theo"` dans le JSON : la voix est clonée à partir d'un enregistrement de Theo (`voix_clone.py`,
-Chatterbox Multilingual de Resemble AI, licence MIT, en français). Le modèle ajoute un filigrane audio inaudible
-qui signale une voix générée.
-- Installation : `bash installer_voix.sh` (il faut que huggingface.co et *.hf.co soient autorisés dans le réseau de Claude).
-- Référence : un extrait propre d'environ 14 secondes de la voix de Theo, dans `/home/claude/voix_theo/theo_ref.wav`
-  (ou le chemin de la variable `VOIX_THEO_REF`). Cet enregistrement ne doit JAMAIS être mis dans ce dépôt, qui est public.
-- `"vitesse_theo"` (1.12 par défaut) accélère un peu la voix sans changer sa hauteur ; `"reglages_voix"` :
-  {"energie": 0.6, "cfg": 0.4, "temperature": 0.7}.
-- Environ 7 minutes de calcul pour un Short de 40 secondes. Si les phrases n'ont pas changé, la voix déjà faite est réutilisée.
-`"voix": "auto"` (par défaut) garde la voix automatique.
+- `"voix": "pocket"` (recommandé) : Pocket TTS de Kyutai (licence CC-BY 4.0, français natif, rapide sur processeur).
+  `"voix_pocket"` : un fichier audio de Theo pour cloner sa voix (il faut avoir accepté les conditions de
+  huggingface.co/kyutai/pocket-tts et une clé Hugging Face), ou une voix du catalogue comme `"estelle"`.
+  Le texte lu est `"dit_ia"` s'il existe, sinon `"texte"` (les nombres sont mis en lettres automatiquement).
+  Mettre « Voix : Kyutai Pocket TTS » dans la description de la vidéo.
+- `"voix": "theo"` : Chatterbox (`voix_clone.py`, licence MIT). Garde un accent anglais : seulement en secours.
+- `"voix": "elevenlabs"` : ElevenLabs (payant), clé dans un fichier privé, jamais dans ce dépôt.
+- `"voix": "auto"` (par défaut) : Kokoro, voix automatique.
+- Installation : `bash installer_voix.sh`. Il faut que huggingface.co et *.hf.co soient autorisés dans le réseau de Claude.
+- Les enregistrements de Theo et les clés ne doivent JAMAIS être mis dans ce dépôt, qui est public.
+- `"vitesse_theo"` accélère ou ralentit la voix sans changer sa hauteur. Si les phrases n'ont pas changé, la voix déjà faite est réutilisée.

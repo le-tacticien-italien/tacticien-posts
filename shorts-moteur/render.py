@@ -49,23 +49,34 @@ def nettoyer(x, sr, vitesse, dos):
         x, _ = sf.read(dst, dtype="float32")
     return x
 
-def voix_clonee(spec, dossier):
-    # voix de Theo clonée en local (voix_clone.py, Chatterbox) : toutes les phrases d'un coup
-    py = os.environ.get("CHATTERBOX_PY", "/home/claude/cb/bin/python")
-    ref = os.environ.get("VOIX_THEO_REF", "/home/claude/voix_theo/theo_ref.wav")
-    textes = [ph.get("dit", ph["texte"]) for sc in spec["scenes"] for ph in sc["phrases"]]
-    dos = os.path.join(dossier, "phrases_theo"); os.makedirs(dos, exist_ok=True)
+def voix_locale(spec, dossier, outil):
+    # voix fabriquée en local, toutes les phrases d'un coup (le modèle n'est chargé qu'une fois)
+    #  - "pocket" : Pocket TTS (Kyutai), voix française naturelle, clone la voix de Theo
+    #  - "theo"   : Chatterbox (garde un accent anglais, gardé en secours)
+    if outil == "pocket":
+        py = os.environ.get("POCKET_PY", "/home/claude/pk/bin/python")
+        voix = spec.get("voix_pocket") or os.environ.get("VOIX_THEO_REF", "/home/claude/voix_theo/theo_ref.wav")
+        textes = [ph.get("dit_ia", ph["texte"]) for sc in spec["scenes"] for ph in sc["phrases"]]
+        cmd = lambda jp, dos: [py, os.path.join(ICI, "voix_pocket.py"), jp, dos, voix]
+        vitesse = spec.get("vitesse_theo", 1.0)
+    else:
+        py = os.environ.get("CHATTERBOX_PY", "/home/claude/cb/bin/python")
+        ref = os.environ.get("VOIX_THEO_REF", "/home/claude/voix_theo/theo_ref.wav")
+        textes = [ph.get("dit", ph["texte"]) for sc in spec["scenes"] for ph in sc["phrases"]]
+        cmd = lambda jp, dos: [py, os.path.join(ICI, "voix_clone.py"), jp, dos, ref, json.dumps(spec.get("reglages_voix", {}))]
+        vitesse = spec.get("vitesse_theo", 1.12)
+    dos = os.path.join(dossier, f"phrases_{outil}"); os.makedirs(dos, exist_ok=True)
     jp = os.path.join(dossier, "phrases.json"); json.dump(textes, open(jp, "w", encoding="utf-8"), ensure_ascii=False)
     deja = os.path.join(dos, "textes.json")
-    if not (os.path.exists(deja) and json.load(open(deja, encoding="utf-8")) == textes):
-        subprocess.run([py, os.path.join(ICI, "voix_clone.py"), jp, dos, ref, json.dumps(spec.get("reglages_voix", {}))], check=True)
-        json.dump(textes, open(deja, "w", encoding="utf-8"), ensure_ascii=False)
+    if not (os.path.exists(deja) and json.load(open(deja, encoding="utf-8")) == [textes, cmd(jp, dos)[3:]]):
+        subprocess.run(cmd(jp, dos), check=True)
+        json.dump([textes, cmd(jp, dos)[3:]], open(deja, "w", encoding="utf-8"), ensure_ascii=False)
     sons = []
     for i in range(len(textes)):
-        x, sr = sf.read(os.path.join(dos, f"{i:03d}.wav"), dtype="float32")
-        if x.ndim > 1:
-            x = x.mean(1)
-        sons.append(nettoyer(x, sr, spec.get("vitesse_theo", 1.12), dos))
+        src, wav = os.path.join(dos, f"{i:03d}.wav"), os.path.join(dos, f"{i:03d}_24k.wav")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", str(SR_VOIX), wav], check=True)
+        x, sr = sf.read(wav, dtype="float32")
+        sons.append(nettoyer(x, sr, vitesse, dos))
     return sons
 
 def identifiants_elevenlabs():
@@ -114,8 +125,8 @@ def voix_elevenlabs(spec, dossier):
 
 def fabriquer_voix(spec, dossier):
     mode = spec.get("voix", "auto")
-    if mode in ("theo", "elevenlabs"):
-        sons = iter(voix_elevenlabs(spec, dossier) if mode == "elevenlabs" else voix_clonee(spec, dossier))
+    if mode in ("theo", "pocket", "elevenlabs"):
+        sons = iter(voix_elevenlabs(spec, dossier) if mode == "elevenlabs" else voix_locale(spec, dossier, mode))
         dire = lambda texte: (next(sons), SR_VOIX)
     else:
         from kokoro_onnx import Kokoro
