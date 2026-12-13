@@ -24,8 +24,33 @@ def c(nom):
     return COUL.get(nom, COUL["blanc"]) if isinstance(nom, str) else tuple(nom)
 
 # ---------------------------------------------------------------- voix off
+def nettoyer(x, sr, vitesse, dos):
+    # retire les blancs au début et à la fin de chaque phrase
+    e = np.abs(x) > 0.02 * np.max(np.abs(x))
+    if e.any():
+        i0, i1 = np.argmax(e), len(e) - np.argmax(e[::-1])
+        x = x[max(0, i0 - int(0.03 * sr)): min(len(x), i1 + int(0.08 * sr))]
+    # raccourcit les blancs trop longs à l'intérieur d'une phrase (plus de 0,18 s)
+    fen = int(0.02 * sr); n = len(x) // fen
+    if n > 0:
+        seuil = 0.03 * np.max(np.abs(x))
+        calme = [np.max(np.abs(x[j * fen:(j + 1) * fen])) < seuil for j in range(n)]
+        garde, run = [], 0
+        for j in range(n):
+            run = run + 1 if calme[j] else 0
+            if run <= 9:
+                garde.append(x[j * fen:(j + 1) * fen])
+        x = np.concatenate(garde + [x[n * fen:]])
+    # accélère un peu sans changer la hauteur de la voix
+    if abs(vitesse - 1) > 0.01:
+        src, dst = os.path.join(dos, "tmp_in.wav"), os.path.join(dos, "tmp_out.wav")
+        sf.write(src, x, sr)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", f"atempo={vitesse}", dst], check=True)
+        x, _ = sf.read(dst, dtype="float32")
+    return x
+
 def voix_clonee(spec, dossier):
-    # voix de Theo (voix_clone.py, Chatterbox) : toutes les phrases d'un coup, une fois le modèle chargé
+    # voix de Theo clonée en local (voix_clone.py, Chatterbox) : toutes les phrases d'un coup
     py = os.environ.get("CHATTERBOX_PY", "/home/claude/cb/bin/python")
     ref = os.environ.get("VOIX_THEO_REF", "/home/claude/voix_theo/theo_ref.wav")
     textes = [ph.get("dit", ph["texte"]) for sc in spec["scenes"] for ph in sc["phrases"]]
@@ -40,37 +65,57 @@ def voix_clonee(spec, dossier):
         x, sr = sf.read(os.path.join(dos, f"{i:03d}.wav"), dtype="float32")
         if x.ndim > 1:
             x = x.mean(1)
-        if sr != SR_VOIX:
-            raise SystemExit("fréquence inattendue")
-        # retire les blancs au début et à la fin de chaque phrase
-        e = np.abs(x) > 0.02 * np.max(np.abs(x))
-        if e.any():
-            i0, i1 = np.argmax(e), len(e) - np.argmax(e[::-1])
-            x = x[max(0, i0 - int(0.03 * sr)): min(len(x), i1 + int(0.08 * sr))]
-        # raccourcit les blancs trop longs à l'intérieur d'une phrase (plus de 0,22 s -> 0,18 s)
-        fen = int(0.02 * sr); n = len(x) // fen
-        if n > 0:
-            seuil = 0.03 * np.max(np.abs(x))
-            calme = [np.max(np.abs(x[j * fen:(j + 1) * fen])) < seuil for j in range(n)]
-            garde, run = [], 0
-            for j in range(n):
-                run = run + 1 if calme[j] else 0
-                if run <= 9:
-                    garde.append(x[j * fen:(j + 1) * fen])
-            x = np.concatenate(garde + [x[n * fen:]])
-        # accélère un peu sans changer la hauteur de la voix
-        v = spec.get("vitesse_theo", 1.12)
-        if abs(v - 1) > 0.01:
-            src, dst = os.path.join(dos, "tmp_in.wav"), os.path.join(dos, "tmp_out.wav")
-            sf.write(src, x, sr)
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", f"atempo={v}", dst], check=True)
-            x, _ = sf.read(dst, dtype="float32")
-        sons.append(x)
+        sons.append(nettoyer(x, sr, spec.get("vitesse_theo", 1.12), dos))
+    return sons
+
+def identifiants_elevenlabs():
+    # clé et voix : variables ELEVENLABS_API_KEY / ELEVENLABS_VOICE_ID, sinon le fichier privé
+    # /home/claude/tacticien-voix/elevenlabs.json {"api_key", "voice_id"} (dépôt privé, jamais ce dépôt public)
+    cle, voix = os.environ.get("ELEVENLABS_API_KEY"), os.environ.get("ELEVENLABS_VOICE_ID")
+    f = os.environ.get("ELEVENLABS_FICHIER", "/home/claude/tacticien-voix/elevenlabs.json")
+    if (not cle or not voix) and os.path.exists(f):
+        d = json.load(open(f, encoding="utf-8")); cle, voix = cle or d.get("api_key"), voix or d.get("voice_id")
+    if not cle or not voix:
+        raise SystemExit("ElevenLabs : clé ou identifiant de voix introuvable")
+    return cle, voix
+
+def voix_elevenlabs(spec, dossier):
+    # voix de Theo clonée chez ElevenLabs. Le texte envoyé est "dit_ia" s'il existe, sinon "texte"
+    # (ElevenLabs lit bien les noms italiens et les chiffres : pas besoin de l'orthographe phonétique de "dit").
+    import urllib.request, hashlib
+    cle, voix = identifiants_elevenlabs()
+    textes = [ph.get("dit_ia", ph["texte"]) for sc in spec["scenes"] for ph in sc["phrases"]]
+    dos = os.path.join(dossier, "phrases_elevenlabs"); os.makedirs(dos, exist_ok=True)
+    reg = {"stability": 0.45, "similarity_boost": 0.85, "style": 0.25, "use_speaker_boost": True}
+    reg.update(spec.get("reglages_voix", {}))
+    modele = spec.get("modele_voix", "eleven_multilingual_v2")
+    sons = []
+    for i, txt in enumerate(textes):
+        corps = {"text": txt, "model_id": modele, "voice_settings": reg,
+                 "previous_text": " ".join(textes[max(0, i - 2):i]), "next_text": " ".join(textes[i + 1:i + 3])}
+        h = hashlib.sha1(json.dumps([corps, voix], sort_keys=True).encode()).hexdigest()[:12]
+        mp3 = os.path.join(dos, f"{i:03d}_{h}.mp3")
+        if not os.path.exists(mp3):  # déjà fait : on ne repaie pas la même phrase
+            req = urllib.request.Request(
+                f"https://api.elevenlabs.io/v1/text-to-speech/{voix}?output_format=mp3_44100_128",
+                data=json.dumps(corps).encode(), method="POST",
+                headers={"xi-api-key": cle, "Content-Type": "application/json", "Accept": "audio/mpeg"})
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    open(mp3, "wb").write(r.read())
+            except urllib.error.HTTPError as e:
+                raise SystemExit(f"ElevenLabs a refusé la phrase {i + 1} : {e.code} {e.read()[:300]!r}")
+            print(f"[elevenlabs] phrase {i + 1}/{len(textes)}", file=sys.stderr)
+        wav = os.path.join(dos, f"{i:03d}.wav")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ac", "1", "-ar", str(SR_VOIX), wav], check=True)
+        x, sr = sf.read(wav, dtype="float32")
+        sons.append(nettoyer(x, sr, spec.get("vitesse_theo", 1.05), dos))
     return sons
 
 def fabriquer_voix(spec, dossier):
-    if spec.get("voix", "auto") == "theo":
-        sons = iter(voix_clonee(spec, dossier))
+    mode = spec.get("voix", "auto")
+    if mode in ("theo", "elevenlabs"):
+        sons = iter(voix_elevenlabs(spec, dossier) if mode == "elevenlabs" else voix_clonee(spec, dossier))
         dire = lambda texte: (next(sons), SR_VOIX)
     else:
         from kokoro_onnx import Kokoro
