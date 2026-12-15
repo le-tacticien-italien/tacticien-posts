@@ -1,7 +1,8 @@
 # Module de base des visuels Instagram du Tacticien Italien : fond, polices, couleurs et blocs réutilisables
 from PIL import Image, ImageDraw, ImageFont                 # outils de dessin et de texte
 
-BG = "/home/claude/insta/fond_officiel.png"                 # fond officiel fourni par Theo (sans les logos)
+import os                                                   # pour retrouver le fond a cote de ce fichier
+BG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fond_officiel.png")  # fond officiel fourni par Theo (sans les logos)
 FONTS = "/usr/share/fonts/opentype/inter/InterDisplay-%s.otf"  # famille Inter Display, une police par graisse
 WHITE = (255, 255, 255)                                     # texte principal
 GOLD = (232, 196, 104)                                      # accent doré de la charte

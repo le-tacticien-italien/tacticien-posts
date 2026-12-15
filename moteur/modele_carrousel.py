@@ -1,83 +1,92 @@
-# Carrousel du lundi 14 decembre 2026 : l'Italie U17 championne du monde pour la premiere fois
-# 1) l'info du jour, 2) les buts de la finale, 3) le parcours, 4) les recompenses
-# Sources croisees : ANSA, Rai News, Sky Sport, Gazzetta dello Sport, il Post, il Fatto Quotidiano.
-from PIL import Image, ImageDraw                            # outils pour dessiner sur l'image
-import make_post as mp                                      # fond officiel, couleurs et polices du kit
-MUTED = (170, 185, 230)                                     # bleu clair pour les textes secondaires
+# -*- coding: utf-8 -*-
+# Carrousel du mardi 15 decembre 2026 : bilan de la 15e journee de Serie A
+# 1) l'info du jour, 2) les resultats, 3) le classement, 4) les chiffres
+# Scores recoupes : calendrier Sky (hors page live) + classement reconstitue sur les 150 matchs,
+# compare aux classements publies par Pronosoft, Sports Infos et 11contro11 (15/12, 06h00).
+# Matchs du lundi soir confirmes par l'ANSA (Juventus-Monza) et Fantacalcio (Atalanta-Genoa).
+from PIL import Image, ImageDraw
+import make_post as mp
+MUTED = (170, 185, 230)
 
 # ---------- Image 1 : l'info du jour ----------
 im = mp.base().convert("RGBA"); ov = Image.new("RGBA", im.size); d = ImageDraw.Draw(ov)
-mp.header(d, "MONDIAL U17 · L'INFO DU JOUR", "CHAMPIONS")
-d.text((70, 240), "du monde, pour la première fois", font=mp.font("Bold", 48), fill=mp.WHITE)
-mp.panel(d, (60, 330, 1020, 560), 175)                       # bandeau du score
-d.text((100, 365), "ITALIE", font=mp.font("Black", 56), fill=mp.WHITE)
-d.text((430, 345), "3 - 1", font=mp.font("Black", 110), fill=mp.GOLD)
-d.text((730, 369), "ESPAGNE", font=mp.font("Black", 50), fill=mp.WHITE)
-d.text((100, 470), "Dimanche 13 décembre · Qatar · Finale", font=mp.font("Medium", 30), fill=MUTED)
-mp.panel(d, (60, 600, 1020, 1060), 170)                      # les chiffres cles
-for i, (tag, txt) in enumerate([("1re", "fois que l'Italie gagne ce Mondial."),
-                                ("2'", "Landi ouvre le score dès la 2e minute."),
-                                ("5", "tours gagnés, dont le Brésil et la France.")]):
+mp.header(d, "SERIE A · L'INFO DU JOUR", "LAZIO")
+d.text((70, 240), "gagne le derby et prend le large", font=mp.font("Bold", 46), fill=mp.WHITE)
+mp.panel(d, (60, 330, 1020, 560), 175)
+d.text((100, 369), "LAZIO", font=mp.font("Black", 54), fill=mp.WHITE)
+d.text((430, 345), "2 - 1", font=mp.font("Black", 110), fill=mp.GOLD)
+d.text((790, 369), "ROMA", font=mp.font("Black", 54), fill=mp.WHITE)
+d.text((100, 470), "Dimanche 13 décembre · Olimpico · 15e journée", font=mp.font("Medium", 28), fill=MUTED)
+mp.panel(d, (60, 600, 1020, 1060), 170)
+for i, (tag, txt) in enumerate([("0", "défaite en quinze journées."),
+                                ("5", "points d'avance sur Inter et Milan."),
+                                ("12", "victoires, trois nuls, zéro défaite.")]):
     d.text((100, 628 + i * 85), tag, font=mp.font("Black", 40), fill=mp.GOLD)
-    d.text((225, 631 + i * 85), txt, font=mp.font("Bold", 30), fill=mp.WHITE)
+    d.text((215, 631 + i * 85), txt, font=mp.font("Bold", 29), fill=mp.WHITE)
 d.line((100, 895, 980, 895), fill=(255, 255, 255, 70), width=2)
-d.text((100, 920), "Championne d'Europe en titre,\nl'Italie ajoute le monde.",
+d.text((100, 920), "Même soir, Monza renverse Juventus\nà l'Allianz Stadium.",
        font=mp.font("SemiBold", 34), fill=mp.WHITE, spacing=12)
-Image.alpha_composite(im, ov).convert("RGB").save("2026-12-14_info.png", quality=95)
+Image.alpha_composite(im, ov).convert("RGB").save("2026-12-16_info.png", quality=95)
 
-# ---------- Image 2 : les buts de la finale ----------
-# (minute, buteur, equipe) : minutes confirmees par l'ANSA
-buts = [("2'", "Landi", "Italie"), ("6'", "Tunkara (pen.)", "Espagne"),
-        ("39'", "Perillo", "Italie"), ("88'", "Casagrande", "Italie")]
+# ---------- Image 2 : les resultats ----------
+# (domicile, score, exterieur) dans l'ordre chronologique de la journee
+res = [("Udinese", "2 - 3", "Frosinone"), ("Cagliari", "0 - 0", "Venezia"),
+       ("Lecce", "0 - 1", "Sassuolo"), ("Como", "2 - 1", "Bologna"),
+       ("Lazio", "2 - 1", "Roma"), ("Inter", "3 - 3", "Torino"),
+       ("Parma", "1 - 0", "Fiorentina"), ("Napoli", "1 - 1", "Milan"),
+       ("Atalanta", "3 - 0", "Genoa"), ("Juventus", "1 - 2", "Monza")]
 im = mp.base().convert("RGBA"); ov = Image.new("RGBA", im.size); d = ImageDraw.Draw(ov)
-mp.header(d, "ITALIE 3-1 ESPAGNE", "LA FINALE")
-y = 300
-for mn, who, side in buts:                                   # une ligne par but
-    ita = side == "Italie"
-    mp.panel(d, (60, y, 1020, y + 110), 175 if ita else 140)
-    if ita: d.rounded_rectangle((60, y, 72, y + 110), radius=6, fill=mp.GOLD)  # barre doree = but italien
-    d.text((100, y + 34), mn, font=mp.font("Black", 38), fill=mp.GOLD)         # minute
-    d.text((260, y + 34), who, font=mp.font("Bold", 40), fill=mp.WHITE)        # buteur
-    d.text((780, y + 40), side, font=mp.font("SemiBold", 30), fill=mp.GOLD if ita else MUTED)
-    y += 124
-d.text((70, y + 20), "Menée après six minutes sur penalty,\nl'Italie renverse tout avant la pause.",
-       font=mp.font("SemiBold", 32), fill=mp.WHITE, spacing=10)
-Image.alpha_composite(im, ov).convert("RGB").save("2026-12-14_finale.png", quality=95)
+mp.header(d, "15e JOURNÉE · 11 AU 14 DÉCEMBRE", "RÉSULTATS")
+y = 258
+for dom, sc, ext in res:
+    phare = dom == "Lazio"                                   # le derby, match de la journee
+    mp.panel(d, (60, y, 1020, y + 72), 175 if phare else 140)
+    if phare: d.rounded_rectangle((60, y, 72, y + 72), radius=6, fill=mp.GOLD)
+    d.text((100, y + 21), dom, font=mp.font("Bold", 32), fill=mp.WHITE)
+    d.text((455, y + 19), sc, font=mp.font("Black", 34), fill=mp.GOLD if phare else mp.WHITE)
+    d.text((640, y + 21), ext, font=mp.font("Bold", 32), fill=mp.WHITE)
+    y += 76
+d.text((70, y + 14), "Dix matchs, trois victoires à l'extérieur.",
+       font=mp.font("SemiBold", 31), fill=mp.WHITE)
+Image.alpha_composite(im, ov).convert("RGB").save("2026-12-16_resultats.png", quality=95)
 
-# ---------- Image 3 : le parcours ----------
-# (tour, adversaire, score)
-tours = [("16es", "Tadjikistan", "3 - 0"), ("8es", "Belgique", "2 - 0"),
-         ("Quarts", "Brésil", "0 - 0"), ("Demie", "France", "3 - 0"), ("Finale", "Espagne", "3 - 1")]
+# ---------- Image 3 : le classement ----------
+# (rang, equipe, matchs joues, points)
+clt = [(1, "Lazio", 15, 39), (2, "Inter", 15, 34), (3, "Milan", 15, 34), (4, "Roma", 15, 33),
+       (5, "Como", 15, 32), (6, "Frosinone", 15, 27), (7, "Juventus", 15, 24), (8, "Bologna", 15, 22),
+       (9, "Atalanta", 15, 22), (10, "Napoli", 15, 20)]
 im = mp.base().convert("RGBA"); ov = Image.new("RGBA", im.size); d = ImageDraw.Draw(ov)
-mp.header(d, "MONDIAL U17 · QATAR", "LE PARCOURS")
+mp.header(d, "SERIE A · APRÈS 15 JOURNÉES", "CLASSEMENT")
+d.text((880, 252), "PTS", font=mp.font("SemiBold", 26), fill=MUTED)
 y = 290
-for tour, adv, score in tours:                               # une ligne par tour
-    finale = tour == "Finale"
-    mp.panel(d, (60, y, 1020, y + 96), 175 if finale else 145)
-    if finale: d.rounded_rectangle((60, y, 72, y + 96), radius=6, fill=mp.GOLD)
-    d.text((100, y + 30), tour, font=mp.font("SemiBold", 32), fill=mp.GOLD)    # le tour
-    d.text((320, y + 28), adv, font=mp.font("Bold", 36), fill=mp.WHITE)        # l'adversaire
-    d.text((800, y + 26), score, font=mp.font("Black", 38), fill=mp.GOLD)      # le score
-    y += 108
-d.text((70, y + 16), "Contre le Brésil, 0-0 puis 3-2 aux tirs au but.\nUn seul but encaissé en cinq tours, sur penalty.",
-       font=mp.font("SemiBold", 30), fill=mp.WHITE, spacing=10)
-Image.alpha_composite(im, ov).convert("RGB").save("2026-12-14_parcours.png", quality=95)
-
-# ---------- Image 4 : les recompenses ----------
-# (le nom, ce qu'il a gagne)
-prix = [("Federico Croci", "meilleur joueur du tournoi.\n16 ans, le plus jeune de l'équipe."),
-        ("Carlo Galliera", "meilleur gardien du tournoi.\nHéros des tirs au but contre le Brésil."),
-        ("Daniele Franceschini", "le sélectionneur, déjà champion\nd'Europe avec cette génération.")]
-im = mp.base().convert("RGBA"); ov = Image.new("RGBA", im.size); d = ImageDraw.Draw(ov)
-mp.header(d, "MONDIAL U17 · LES HOMMES", "LES PRIX")
-y = 300
-for nom, txt in prix:                                        # un bandeau par personne
-    mp.panel(d, (60, y, 1020, y + 180), 160)
-    d.rounded_rectangle((60, y, 72, y + 180), radius=6, fill=mp.GOLD)
-    d.text((100, y + 32), nom, font=mp.font("Black", 40), fill=mp.GOLD)        # le nom
-    d.text((100, y + 92), txt, font=mp.font("Bold", 30), fill=mp.WHITE, spacing=10)  # ce qu'il a gagne
-    y += 200
-d.text((70, y + 16), "Le président Mattarella les attend au Quirinale.",
+for rang, eq, j, pts in clt:
+    tete = rang == 1
+    mp.panel(d, (60, y, 1020, y + 70), 175 if tete else 140)
+    if tete: d.rounded_rectangle((60, y, 72, y + 70), radius=6, fill=mp.GOLD)
+    d.text((100, y + 20), str(rang), font=mp.font("Black", 32), fill=mp.GOLD if tete else MUTED)
+    d.text((180, y + 19), eq, font=mp.font("Bold", 34), fill=mp.WHITE)
+    d.text((880, y + 18), str(pts), font=mp.font("Black", 34), fill=mp.GOLD if tete else mp.WHITE)
+    y += 78
+d.text((70, y + 14), "Deux points seulement entre la 2e et la 5e place.",
        font=mp.font("SemiBold", 30), fill=mp.WHITE)
-Image.alpha_composite(im, ov).convert("RGB").save("2026-12-14_prix.png", quality=95)
-print("ok", y)
+Image.alpha_composite(im, ov).convert("RGB").save("2026-12-16_classement.png", quality=95)
+
+# ---------- Image 4 : les chiffres ----------
+# (le chiffre, ce qu'il dit)
+chiffres = [("0", "défaite pour Lazio,\nseule invaincue du championnat."),
+            ("2", "points entre Inter, 2e,\net Como, 5e."),
+            ("13", "buts encaissés par Lazio\net Como, meilleures défenses."),
+            ("9", "points entre Juventus, 7e,\net la 4e place.")]
+im = mp.base().convert("RGBA"); ov = Image.new("RGBA", im.size); d = ImageDraw.Draw(ov)
+mp.header(d, "SERIE A · CE QU'IL FAUT RETENIR", "LES CHIFFRES")
+y = 280
+for chif, txt in chiffres:
+    mp.panel(d, (60, y, 1020, y + 170), 160)
+    d.rounded_rectangle((60, y, 72, y + 170), radius=6, fill=mp.GOLD)
+    d.text((100, y + 42), chif, font=mp.font("Black", 76), fill=mp.GOLD)
+    d.text((290, y + 48), txt, font=mp.font("Bold", 32), fill=mp.WHITE, spacing=12)
+    y += 190
+d.text((70, y + 12), "16e journée dès vendredi, Roma-Juventus samedi soir.",
+       font=mp.font("SemiBold", 29), fill=mp.WHITE)
+Image.alpha_composite(im, ov).convert("RGB").save("2026-12-16_chiffres.png", quality=95)
+print("ok, dernier y =", y)
