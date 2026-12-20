@@ -26,6 +26,8 @@ HAUT_FIXE = 200       # au-dessus de cette ligne (drapeau + nom de la chaîne), 
 def c(nom):
     return COUL.get(nom, COUL["blanc"]) if isinstance(nom, str) else tuple(nom)
 
+VOLUME = 0.05  # volume final du son (choix de Theo : 5 % du niveau d'origine)
+
 # ---------------------------------------------------------------- minutage
 def minuter(spec):
     # chaque scène a une liste "phrases" (= ses temps forts). Chaque temps dure "duree" secondes
@@ -474,7 +476,7 @@ def main(chemin, dossier):
     whooshs(spec, total, wh)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", b, "-i", wh, "-filter_complex",
                     f"[0:a]volume=0.9,afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1.3):.2f}:d=1.3[b];"
-                    "[1:a]volume=0.8[w];[b][w]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]",
+                    f"[1:a]volume=0.8[w];[b][w]amix=inputs=2:normalize=0,alimiter=limit=0.95,volume={VOLUME}[a]",
                     "-map", "[a]", "-c:a", "pcm_s16le", mix], check=True)
     nom = spec.get("fichier", "Short") + ".mp4"
     sortie = os.path.join(dossier, nom)

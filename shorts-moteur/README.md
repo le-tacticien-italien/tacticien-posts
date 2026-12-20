@@ -47,6 +47,7 @@ Ne jamais ajouter de photo de joueur ni de vrai logo de club.
 - Transitions automatiques entre les scènes (l'ancienne part vers le haut, la nouvelle arrive par le bas), avec un petit souffle sonore.
 - Zoom lent permanent pendant chaque scène, pour que l'image ne soit jamais figée.
 - Le beat démarre et s'arrête en fondu.
+- Volume du son réglé à 5 % du niveau d'origine (choix de Theo) : `VOLUME` dans `render.py`. Ne pas le remonter, et ne pas rebaisser le MP4 ensuite.
 
 Couleurs disponibles : or, bleu, rouge, blanc, vert, gris, violet, orange.
 
