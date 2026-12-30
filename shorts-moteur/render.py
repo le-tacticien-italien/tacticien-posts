@@ -26,7 +26,7 @@ HAUT_FIXE = 200       # au-dessus de cette ligne (drapeau + nom de la chaîne), 
 def c(nom):
     return COUL.get(nom, COUL["blanc"]) if isinstance(nom, str) else tuple(nom)
 
-VOLUME = 0.10  # volume final du son (choix de Theo : 10 % du niveau d'origine)
+VOLUME = 0.15  # volume final du son (choix de Theo : 15 % du niveau d'origine)
 
 # ---------------------------------------------------------------- minutage
 def minuter(spec):
