@@ -1,5 +1,8 @@
 # Moteur de Shorts du Tacticien Italien
 
+> **Depuis le 30 décembre 2026, les Shorts se font avec le NOUVEAU MONTAGE (dossier `remotion/`, voir plus bas).**
+> L'ancien moteur (`render.py`) ne sert plus qu'à fabriquer le beat et les souffles (`beat.py`, `whooshs`, `VOLUME`).
+
 Fabrique automatiquement un Short vertical (1080x1920) : animations aux couleurs de la chaîne et beat style "GTA type beat" en fond.
 **Pas de voix et pas de sous-titres** (choix de Theo) : l'histoire doit se comprendre d'un coup d'œil avec les visuels.
 
@@ -52,3 +55,35 @@ Ne jamais ajouter de photo de joueur ni de vrai logo de club.
 Couleurs disponibles : or, bleu, rouge, blanc, vert, gris, violet, orange.
 
 Voir `exemple_frosinone.json` pour un Short complet.
+
+
+## Nouveau montage (par défaut, choix de Theo du 30 décembre 2026)
+
+Réglages de Theo à respecter :
+- **Durée : entre 61 et 70 secondes** (1 min 01 à 1 min 10), pour raconter une vraie histoire : environ 13 à 16 scènes de 3 à 6 s.
+- **Pas de voix, pas de phrases** : gros titres de 2 à 4 mots, chiffres, scores, dates. Rien de penché.
+- **Vrais écussons** (dossier `logos/`, voir `logos/LISEZMOI.txt`) ; drapeaux pour les sélections.
+- **Maillot dessiné** vu de face, aux vraies couleurs, avec le vrai écusson sur la poitrine. Photo de joueur seulement si Theo l'a fournie
+  (PNG détouré dans le dossier `joueurs/` du dépôt, ex. `joueurs/chiesa.png`) : ne jamais télécharger soi-même une photo de joueur.
+- **Son à 15 %** (`VOLUME` dans `render.py`).
+
+Fabriquer : `bash remotion/fabriquer.sh /chemin/short.json /chemin/sortie`
+(installe les modules la première fois, fabrique le son, vérifie que chaque écusson cité existe, rend le MP4, puis écrit
+`controle_XX.png` = une image à la fin de chaque scène, et `minutage.json`). Compter 3 à 4 minutes pour 1 minute de vidéo.
+
+Exemple complet : `exemple_chiesa.json`. Chaque scène a un `type` et une `duree` (secondes). Les temps `at` sont en secondes
+depuis le début de la scène. Couleurs : `blanc, gris, or, rouge, bleu, vert, noir, grenat, bleu_fonce, azzurro, violet, orange, jaune,
+bleu_ciel, fond` ou un code `#rrggbb` (vraies couleurs du club).
+
+- `accroche` (1re scène) / `titre` : `surtitre`, `lignes` [{texte, couleur, at, taille (120 à 180), pop, barre}], `flash` (s), `eclats` (pluie dorée), `top`.
+- `joueur` : `prenom`, `nom`, `infos`, `maillot` {couleur, manches, motif "uni"|"rayures"|"bande", rayure, bande [couleurs], col, logo},
+  `stats` [{v (nombre), l (libellé court), at}] (3 au plus), `photo` (facultatif, fichier de `joueurs/`).
+- `frise` : `etapes` [{d (date), t (texte, 5 mots max), c (couleur), at}] (4 au plus).
+- `score` : `surtitre`, `e1`/`e2` {nom, couleur, ecusson [couleurs de secours], lettre, logo, drapeau}, puis soit `buts`
+  [{equipe 1|2, minute, label "95'", buteur, at}], soit `fixe` [score1, score2] (+ `marqueur` {minute, at, couleur} pour un moment clé) ;
+  `maxMin` (90, ou 120 par défaut pour une prolongation), `finCurseur` (s), `tampon` {texte, fond, texteC, at, fin}, `flash`.
+- `stat` : `surtitre`, `ecusson` {couleurs, lettre, logo}, `grand` (ou `compte` {val, suffixe} qui compte depuis 0), `sous`, `petit`.
+- `cta` : `ligne1`, `ligne2` (question courte), `ecusson`.
+
+Vérifier chaque `controle_XX.png` avec Read (texte lisible, rien qui déborde, rien qui se chevauche, rien de penché) ; si une ligne
+déborde, la raccourcir. Les textes longs du type « LIGAMENT CROISÉ ROMPU » (21 caractères) tiennent ; au-delà de 24, raccourcir.

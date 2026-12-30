@@ -6,3 +6,4 @@ sampdoria 584, torino 586, lecce 5890, monza 5911, como 7397, barcelone 81, live
 Drapeaux api-sports : italie 768, angleterre 10.
 Pour un nouveau club : télécharger crests.football-data.org/<id>.png, vérifier l'image à l'oeil, la nommer en minuscules (ex. real-madrid.png).
 Juventus : écusson noir, prévoir un fond clair ou un halo blanc sur fond bleu foncé.
+Drapeaux api-sports ajoutés : autriche 775, espagne 9. Pour une sélection : media.api-sports.io/football/teams/<id>.png (vérifier à l'oeil), et "drapeau": true dans le JSON.
