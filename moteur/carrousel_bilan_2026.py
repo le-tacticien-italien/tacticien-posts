@@ -14,6 +14,7 @@
 # - Reprise : 17e journee les 2 et 3 janvier 2027, premier match Cagliari - Genoa samedi 12h30
 #   (MilanNews, programme complet des dix matchs, recoupe avec PianetaMilan).
 # - Aucune page live ou diretta utilisee. Aucun score de match n'apparait dans ce carrousel.
+# - Pas de pastilles de club sur ce carrousel : Theo les a ecartees le 31 decembre.
 from PIL import Image, ImageDraw
 import make_post as mp
 MUTED = (170, 185, 230)
@@ -72,8 +73,7 @@ for rang, (eq, pts, matchs, _) in enumerate(ANNEE, start=1):
     mp.panel(d, (60, y, 1020, y + 70), 175 if tete else 140)
     if tete: d.rounded_rectangle((60, y, 72, y + 70), radius=6, fill=mp.GOLD)
     d.text((100, y + 20), str(rang), font=mp.font("Black", 32), fill=mp.GOLD if tete else MUTED)
-    mp.pastille(im, 155, y + 11, eq, 48)
-    d.text((220, y + 19), eq, font=mp.font("Bold", 34), fill=mp.WHITE)
+    d.text((180, y + 19), eq, font=mp.font("Bold", 34), fill=mp.WHITE)
     d.text((790, y + 22), str(matchs), font=mp.font("SemiBold", 30), fill=MUTED)
     d.text((930, y + 18), str(pts), font=mp.font("Black", 34), fill=mp.GOLD if tete else mp.WHITE)
     y += 78
@@ -94,9 +94,8 @@ for eq, pts, matchs, pts_aut in bascule:
     av, ap, ecart = moyennes(pts, matchs, pts_aut)
     mp.panel(d, (60, y, 1020, y + 108), 150)
     d.rounded_rectangle((60, y, 72, y + 108), radius=6, fill=VERT if ecart > 0 else ROUGE)
-    mp.pastille(im, 100, y + 25, eq, 58)
-    d.text((180, y + 22), eq, font=mp.font("Bold", 36), fill=mp.WHITE)
-    d.text((182, y + 68), "%d matchs · %d pts" % (matchs, pts), font=mp.font("Medium", 24), fill=MUTED)
+    d.text((100, y + 22), eq, font=mp.font("Bold", 36), fill=mp.WHITE)
+    d.text((102, y + 68), "%d matchs · %d pts" % (matchs, pts), font=mp.font("Medium", 24), fill=MUTED)
     d.text((500, y + 34), fr(av), font=mp.font("SemiBold", 38), fill=MUTED)
     d.text((720, y + 32), fr(ap), font=mp.font("Black", 40), fill=mp.WHITE)
     d.text((890, y + 36), fr(ecart, signe=True), font=mp.font("Black", 34),
