@@ -1,6 +1,6 @@
 # Pose la voix de Theo, sa musique et ses bruitages sur un Short déjà fabriqué (l'image ne change pas).
 # Usage : python3 mixer_voix.py short.json video.mp4 voix.(mp4|m4a|mp3|wav) sortie.mp4 [--musique fichier] [--sons dossier] [--extrait debut fin]
-# - Voix : 60 % de son niveau plein (choix de Theo), pas de 15 %, silence du début coupé, posée à 0,3 s (comme transcrire.py).
+# - Voix : 60 % du niveau de l'enregistrement de Theo (choix de Theo, sans remise à niveau), pas de 15 %, silence du début coupé, posée à 0,3 s (comme transcrire.py).
 # - Musique (fournie par Theo, ex. Trap Hamza de Mixkit) : 10 % de son niveau d'origine, baisse de 10 dB quand la voix parle.
 # - Bruitages (pack Mixkit de Theo, FICHE_BRUITAGES.md) : le pic de chaque son est calé sur l'image, réglage de la fiche puis 15 %,
 #   pop x3, whoosh x2,2, zoom x2,5, battement de cœur x4 pour qu'ils ne disparaissent pas sous la musique.
@@ -11,7 +11,7 @@ ap = argparse.ArgumentParser(); ap.add_argument('json'); ap.add_argument('video'
 ap.add_argument('--musique'); ap.add_argument('--sons'); ap.add_argument('--extrait', nargs=2, type=float)
 ap.add_argument('--brut', action='store_true', help='voix déjà montée : ne pas couper le silence du début')
 A = ap.parse_args(); SR = 48000; DEBUT_VOIX = 0.3
-VOLUME_VOIX = 0.60  # choix de Theo du 31 décembre 2026 : voix à 60 % de son niveau plein
+VOLUME_VOIX = 0.60  # choix de Theo du 31 décembre 2026 : voix à 60 % du niveau de son enregistrement (aucune remise à niveau)
 spec = json.load(open(A.json, encoding='utf-8')); scenes = spec['scenes']
 TOTAL = sum(float(s['duree']) for s in scenes); N = int(SR * TOTAL)
 def dec(f, ss=None, to=None, af=None):
@@ -21,7 +21,7 @@ def dec(f, ss=None, to=None, af=None):
 v = dec(A.voix, *(A.extrait or (None, None)), af='highpass=f=80')
 e = np.convolve(np.abs(v).max(1), np.ones(int(.02 * SR)) / int(.02 * SR), 'same'); seuil = e.max() * .06
 i0 = max(0, int(np.argmax(e > seuil)) - int(.1 * SR)); i1 = min(len(v), len(e) - int(np.argmax(e[::-1] > seuil)) + int(.25 * SR))
-v = v if A.brut else v[i0:i1]; v = v / np.abs(v).max() * .70 * VOLUME_VOIX; n = int(.03 * SR); v[:n] *= np.linspace(0, 1, n)[:, None]; v[-n:] *= np.linspace(1, 0, n)[:, None]
+v = v if A.brut else v[i0:i1]; v = v * VOLUME_VOIX; n = int(.03 * SR); v[:n] *= np.linspace(0, 1, n)[:, None]; v[-n:] *= np.linspace(1, 0, n)[:, None]
 voix = np.zeros((N, 2)); a0 = int(DEBUT_VOIX * SR); L = min(len(v), N - a0); voix[a0:a0 + L] = v[:L]
 if len(v) > N - a0: print(f"ATTENTION : la voix dépasse la vidéo de {(len(v) - (N - a0)) / SR:.1f} s, allonger les scènes")
 # --- bruitages calés sur les temps du JSON
