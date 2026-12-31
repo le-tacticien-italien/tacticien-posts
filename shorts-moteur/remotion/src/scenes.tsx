@@ -197,7 +197,7 @@ const Etape: React.FC<{ e: EtapeT; i: number; actif: boolean }> = ({ e, i, actif
   );
 };
 
-export const Frise: React.FC<{ dur: number; etapes: EtapeT[] }> = ({ dur, etapes: ETAPES }) => {
+export const Frise: React.FC<{ dur: number; etapes: EtapeT[]; surtitre?: string; entete?: string }> = ({ dur, etapes: ETAPES, surtitre = "SON PARCOURS", entete = "LES DATES CLÉS" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const ats = ETAPES.map((e) => e.at * fps);
@@ -207,10 +207,10 @@ export const Frise: React.FC<{ dur: number; etapes: EtapeT[] }> = ({ dur, etapes
   });
   const actifIdx = ats.filter((a) => frame >= a).length - 1;
   return (
-    <Scene dur={dur} surtitre="SON PARCOURS">
+    <Scene dur={dur} surtitre={surtitre}>
       <div style={{ ...centre, top: 200 }}>
         <Monte at={0}>
-          <div style={{ fontFamily: ANTON, fontSize: 110, color: C.or }}>LES DATES CLÉS</div>
+          <div style={{ fontFamily: ANTON, fontSize: 110, color: C.or }}>{entete}</div>
         </Monte>
       </div>
       <div style={{ position: "absolute", top: 440, left: 0, width: 1080, height: 900 }}>

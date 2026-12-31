@@ -2,7 +2,7 @@ Vrais écussons des clubs (PNG à fond transparent, 200 px), choix de Theo du 30
 Source des clubs : crests.football-data.org/<id>.png. Source des drapeaux (italie, angleterre) : media.api-sports.io/football/teams/<id>.png.
 Identifiants football-data : milan 98, fiorentina 99, roma 100, atalanta 102, bologna 103, cagliari 104, genoa 107,
 inter 108, juventus 109, lazio 110, parma 112, napoli 113, udinese 115, sassuolo 471, frosinone 470, venezia 454,
-sampdoria 584, torino 586, lecce 5890, monza 5911, como 7397, barcelone 81, liverpool 64, hull-city 322.
+sampdoria 584, torino 586, lecce 5890, monza 5911, como 7397, barcelone 81, liverpool 64, hull-city 322, palermo 114 (image de 70 px agrandie).
 Drapeaux api-sports : italie 768, angleterre 10.
 Pour un nouveau club : télécharger crests.football-data.org/<id>.png, vérifier l'image à l'oeil, la nommer en minuscules (ex. real-madrid.png).
 Juventus : écusson noir, prévoir un fond clair ou un halo blanc sur fond bleu foncé.

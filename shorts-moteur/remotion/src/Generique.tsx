@@ -36,7 +36,7 @@ const Une: React.FC<{ s: any; premiere: boolean }> = ({ s, premiere }) => {
     case "joueur":
       return <Joueur dur={dur} prenom={p.prenom} nom={p.nom} infos={p.infos ?? ""} maillot={p.maillot} stats={p.stats ?? []} photo={p.photo} />;
     case "frise":
-      return <Frise dur={dur} etapes={p.etapes} />;
+      return <Frise dur={dur} etapes={p.etapes} surtitre={p.surtitre} entete={p.entete} />;
     case "score":
       return (
         <Score dur={dur} surtitre={p.surtitre ?? ""} e1={p.e1} e2={p.e2} buts={p.buts ?? []} finCurseur={p.finCurseur ?? dur - 1}
