@@ -87,3 +87,18 @@ bleu_ciel, fond` ou un code `#rrggbb` (vraies couleurs du club).
 
 Vérifier chaque `controle_XX.png` avec Read (texte lisible, rien qui déborde, rien qui se chevauche, rien de penché) ; si une ligne
 déborde, la raccourcir. Les textes longs du type « LIGAMENT CROISÉ ROMPU » (21 caractères) tiennent ; au-delà de 24, raccourcir.
+
+## Shorts avec la voix de Theo (choix de Theo du 31 décembre 2026)
+
+3 Shorts par semaine, d'environ 1 minute. Claude écrit le texte, Theo le lit et envoie son enregistrement, puis Claude cale les images sur sa voix.
+Pas de voix reproduite par une IA : uniquement la vraie voix de Theo.
+
+1. Texte à lire : 150 à 170 mots (environ 1 minute), phrases courtes, une phrase par scène, chiffres écrits comme on les dit.
+2. Quand Theo envoie sa voix : `python3 remotion/transcrire.py voix.mp4` donne chaque mot avec son temps dans la vidéo finale
+   (installer d'abord `pip install --break-system-packages faster-whisper`). Choisir les `duree` et les `at` du JSON d'après ces temps
+   (un titre, un but ou un chiffre apparaît quand Theo le dit), la dernière scène finit 1 à 2 s après sa dernière phrase.
+3. Fabriquer l'image : `bash remotion/fabriquer.sh short.json sortie` (le son de cette étape est remplacé ensuite).
+4. Poser le son : `python3 remotion/mixer_voix.py short.json sortie/<fichier>.mp4 voix.mp4 sortie/<fichier>_final.mp4 [--musique musique.mp3] [--sons dossier_des_sons]`
+   (voix à son niveau normal ; musique de Theo à 10 % qui baisse quand il parle ; bruitages Mixkit de Theo calés sur l'image à 15 %).
+   La musique et les bruitages de Theo ne sont PAS dans le dépôt (dépôt public, licence Mixkit) : Theo les joint avec sa voix.
+5. Vérifier la synchro en relançant `transcrire.py` sur le MP4 final.
