@@ -1,0 +1,328 @@
+{
+ "fichier": "Short_Tonali",
+ "titre_youtube": "Sandro Tonali : 10 mois de suspension, puis 100 millions 💰",
+ "description": "Débuts à 17 ans à Brescia, le « nouveau Pirlo » devient champion d'Italie avec son Milan, puis joueur italien le plus cher de l'histoire à Newcastle. Dix mois de suspension pour paris, un retour gagnant à Wembley, et cet été un transfert record à Tottenham. #Tonali #Milan #Tottenham #CalcioItaliano #Italie",
+ "sources": [
+  "https://sport.sky.it/calcio/2018/11/09/sandro-tonali-chi-e",
+  "https://www.goal.com/en/news/sandro-tonali-the-new-pirlo-taking-italian-football-by-storm/1iwriq7dtawsi1tn3vfgt75tae",
+  "https://sport.sky.it/calcio/serie-b/2019/05/01/brescia-festa-promozione-corini-donnarumma",
+  "https://www.goal.com/en/news/ac-milan-confirm-10m-loan-move-for-tonali/p0xzticqxiqy1nqgsz6i2wth7",
+  "https://www.acmilan.com/en/news/articles/serie-a/2022-05-22/ac-milan-win-the-scudetto",
+  "https://www.skysports.com/football/news/11678/12906819/sandro-tonali-to-newcastle-magpies-announce-55m-signing-of-ac-milan-midfielder",
+  "https://www.nbcsports.com/soccer/news/sandro-tonali-banned-for-10-months-over-breaking-betting-rules",
+  "https://www.aljazeera.com/sports/2023/10/26/italian-fa-bans-tonali-from-football-for-10-months-for-betting-offences",
+  "https://nbcsports.com/soccer/news/league-cup-final-recap-liverpool-vs-newcastle-analysis-video-highlights-player-ratings",
+  "https://www.skysports.com/football/news/23827/13526666/italy-miss-out-on-third-world-cup-in-a-row-after-penalties-defeat-to-bosn",
+  "https://www.skysports.com/football/news/13559730/sandro-tonali-tottenham-sign-italy-midfielder-in-club-record-lb100m-deal-from-newcastle",
+  "https://africa.espn.com/football/story/_/id/49246543/sandro-tonali-completes-record-transfer-tottenham-newcastle-united"
+ ],
+ "scenes": [
+  {
+   "type": "accroche",
+   "surtitre": "SON HISTOIRE",
+   "lignes": [
+    {
+     "texte": "10 MOIS",
+     "couleur": "rouge",
+     "at": 0.45,
+     "taille": 170,
+     "pop": true
+    },
+    {
+     "texte": "SANS JOUER",
+     "couleur": "blanc",
+     "at": 1.27,
+     "taille": 130
+    },
+    {
+     "texte": "100 M£",
+     "couleur": "or",
+     "at": 3.37,
+     "taille": 160
+    }
+   ],
+   "duree": 5.02
+  },
+  {
+   "type": "joueur",
+   "prenom": "SANDRO",
+   "nom": "TONALI",
+   "infos": "MILIEU · ITALIE",
+   "maillot": {
+    "couleur": "#1d4fa0",
+    "manches": "#1d4fa0",
+    "col": "blanc"
+   },
+   "stats": [],
+   "duree": 2.43
+  },
+  {
+   "type": "titre",
+   "surtitre": "BRESCIA · SERIE B · 2017",
+   "lignes": [
+    {
+     "texte": "17 ANS",
+     "couleur": "or",
+     "at": 0.88,
+     "taille": 170,
+     "pop": true
+    },
+    {
+     "texte": "1ER MATCH PRO",
+     "couleur": "blanc",
+     "at": 1.62,
+     "taille": 130
+    }
+   ],
+   "duree": 3.39
+  },
+  {
+   "type": "titre",
+   "surtitre": "SON SURNOM",
+   "lignes": [
+    {
+     "texte": "LE NOUVEAU",
+     "couleur": "blanc",
+     "at": 1.26,
+     "taille": 140
+    },
+    {
+     "texte": "PIRLO",
+     "couleur": "or",
+     "at": 1.46,
+     "taille": 190,
+     "pop": true
+    }
+   ],
+   "duree": 2.45
+  },
+  {
+   "type": "titre",
+   "surtitre": "BRESCIA · MAI 2019",
+   "lignes": [
+    {
+     "texte": "MONTÉE",
+     "couleur": "blanc",
+     "at": 1.44,
+     "taille": 160
+    },
+    {
+     "texte": "EN SERIE A",
+     "couleur": "or",
+     "at": 2.32,
+     "taille": 150,
+     "pop": true
+    }
+   ],
+   "duree": 3.27
+  },
+  {
+   "type": "stat",
+   "surtitre": "SEPTEMBRE 2020",
+   "sous": "SON CLUB DE CŒUR",
+   "petit": "DEPUIS QU'IL EST PETIT",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "milan.png"
+   },
+   "grand": "MILAN",
+   "duree": 4.95
+  },
+  {
+   "type": "titre",
+   "surtitre": "22 MAI 2022",
+   "lignes": [
+    {
+     "texte": "CHAMPION",
+     "couleur": "blanc",
+     "at": 1.7,
+     "taille": 170
+    },
+    {
+     "texte": "D'ITALIE",
+     "couleur": "#d6111e",
+     "at": 2.2,
+     "taille": 170,
+     "pop": true
+    }
+   ],
+   "flash": 1.7,
+   "eclats": true,
+   "duree": 3.07
+  },
+  {
+   "type": "stat",
+   "surtitre": "JUILLET 2023",
+   "sous": "RECORD ITALIEN",
+   "petit": "NEWCASTLE",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "newcastle.png"
+   },
+   "grand": "55 M£",
+   "duree": 5.57
+  },
+  {
+   "type": "titre",
+   "surtitre": "OCTOBRE 2023",
+   "lignes": [
+    {
+     "texte": "TOUT",
+     "couleur": "blanc",
+     "at": 1.98,
+     "taille": 170
+    },
+    {
+     "texte": "S'ARRÊTE",
+     "couleur": "rouge",
+     "at": 2.22,
+     "taille": 170,
+     "pop": true
+    }
+   ],
+   "duree": 3.07
+  },
+  {
+   "type": "stat",
+   "surtitre": "PARIS SUR DES MATCHS",
+   "sous": "DE SUSPENSION",
+   "petit": "MATCHS DU MILAN AUSSI",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "newcastle.png"
+   },
+   "grand": "10 MOIS",
+   "duree": 5.09
+  },
+  {
+   "type": "titre",
+   "surtitre": "ÉTÉ 2024",
+   "lignes": [
+    {
+     "texte": "PAS",
+     "couleur": "blanc",
+     "at": 0.2,
+     "taille": 150
+    },
+    {
+     "texte": "D'EURO",
+     "couleur": "rouge",
+     "at": 1.0,
+     "taille": 170,
+     "pop": true
+    }
+   ],
+   "duree": 2.25
+  },
+  {
+   "type": "score",
+   "surtitre": "COUPE DE LA LIGUE · 16 MARS 2025",
+   "e1": {
+    "nom": "NEWCASTLE",
+    "couleur": "blanc",
+    "ecusson": [
+     "noir",
+     "blanc"
+    ],
+    "lettre": "N",
+    "logo": "newcastle.png"
+   },
+   "e2": {
+    "nom": "LIVERPOOL",
+    "couleur": "#c8102e",
+    "ecusson": [
+     "#c8102e"
+    ],
+    "lettre": "L",
+    "logo": "liverpool.png"
+   },
+   "maxMin": 90,
+   "fixe": [
+    2,
+    1
+   ],
+   "finCurseur": 1.5,
+   "tampon": {
+    "texte": "TROPHÉE À WEMBLEY",
+    "fond": "or",
+    "texteC": "fond",
+    "at": 4.78
+   },
+   "duree": 6.37
+  },
+  {
+   "type": "score",
+   "surtitre": "BARRAGES · MARS 2026",
+   "e1": {
+    "nom": "BOSNIE",
+    "couleur": "#5b8def",
+    "ecusson": [
+     "#5b8def"
+    ],
+    "lettre": "B",
+    "logo": "bosnie.png",
+    "drapeau": true
+   },
+   "e2": {
+    "nom": "ITALIE",
+    "couleur": "bleu",
+    "ecusson": [
+     "bleu"
+    ],
+    "lettre": "I",
+    "logo": "italie.png",
+    "drapeau": true
+   },
+   "maxMin": 120,
+   "fixe": [
+    1,
+    1
+   ],
+   "finCurseur": 2.0,
+   "tampon": {
+    "texte": "ITALIE ÉLIMINÉE",
+    "fond": "rouge",
+    "texteC": "blanc",
+    "at": 3.8
+   },
+   "duree": 5.43
+  },
+  {
+   "type": "stat",
+   "surtitre": "JUILLET 2026",
+   "sous": "RECORD DU CLUB",
+   "petit": "TOTTENHAM",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "tottenham.png"
+   },
+   "grand": "100 M£",
+   "duree": 5.83
+  },
+  {
+   "type": "cta",
+   "ligne1": "MEILLEUR MILIEU",
+   "ligne2": "D'EUROPE ?",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "tottenham.png"
+   },
+   "duree": 7.02
+  }
+ ]
+}

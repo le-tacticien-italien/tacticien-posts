@@ -1,0 +1,8 @@
+Outils utilisés pour les 9 Shorts de janvier 2027 (voix de Theo, deux prises par fichier).
+Chemins de travail : /home/claude/janvier (voix/, sortie/, final/). Les voix, la musique et les bruitages de Theo ne sont PAS dans le dépôt.
+1. Transcrire chaque enregistrement mot par mot (faster-whisper) : voix/<date>.json
+2. aligner.py <date> : retrouve les deux lectures de chaque phrase du texte (textes.json)
+3. composer.py <date> : garde la meilleure lecture de chaque phrase (la plus fidèle, puis la plus courte ; la question finale avec l'intonation de question) et monte la voix (pauses de 0,3 s)
+4. specs.py : une scène par phrase ; M('mot') place un élément au moment où Theo dit ce mot ; construire.py calcule les durées
+5. rendre.sh puis mixer.sh (mixer_voix.py --brut : voix à 60 %, musique Trap Hamza à 10 % qui baisse sous la voix, bruitages Mixkit à 15 %)
+Les JSON des Shorts (scènes, titres, descriptions, sources) sont dans shorts/2027-01/.

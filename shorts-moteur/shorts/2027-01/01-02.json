@@ -1,0 +1,394 @@
+{
+ "fichier": "Short_Ancelotti",
+ "titre_youtube": "Carlo Ancelotti : 5 Ligues des champions, personne n'a fait mieux 🏆",
+ "description": "Joueur du grand Milan de Sacchi, puis entraîneur le plus titré de l'histoire de la Ligue des champions : 2003 et 2007 avec Milan, 2014, 2022 et 2024 avec le Real. Le premier champion dans les cinq grands championnats, aujourd'hui sélectionneur du Brésil. #Ancelotti #Milan #RealMadrid #CalcioItaliano #LigueDesChampions",
+ "sources": [
+  "https://www.uefa.com/news/0275-15407684c988-5b733e851bf5-1000--champions-league-coach-records/",
+  "https://www.acmilan.com/en/club/palmares/1988-89-champions-league",
+  "https://uefa.com/uefachampionsleague/news/0252-0cda61cb655b-8e86a2f7c22b-1000--1989-90-rijkaard-seals-milan-triumph",
+  "https://tg24.sky.it/sport/approfondimenti/carlo-ancelotti-foto",
+  "https://www.goal.com/it/notizie/ancelotti-alla-juventus-una-scintilla-mai-scattata/h24qx2rn28pr19fn5smve3bmw",
+  "https://www.ksl.com/article/50396860",
+  "https://www.cbf.com.br/selecao-brasileira/noticias/noticias-selecao-masculina/a/carlo-ancelotti-e-o-novo-tecnico-da-selecao-brasileira",
+  "https://espndeportes.espn.com/futbol/mundial/nota/_/id/16710616/ancelotti-renovo-contrato-brasil-hasta-2030",
+  "https://www.cbssports.com/soccer/news/brazil-norway-live-updates-world-cup-2026-score-result/live/",
+  "https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/ancelotti-stays-in-brazil-after-losing-in-the-round-of-16-and-being-eliminated-from-the-fifa-world-cup-2026-2026-07-06",
+  "https://en.wikipedia.org/wiki/Carlo_Ancelotti"
+ ],
+ "scenes": [
+  {
+   "type": "accroche",
+   "surtitre": "LIGUE DES CHAMPIONS",
+   "lignes": [
+    {
+     "texte": "5",
+     "couleur": "or",
+     "at": 0.28,
+     "taille": 180,
+     "pop": true
+    },
+    {
+     "texte": "LIGUES DES CHAMPIONS",
+     "couleur": "blanc",
+     "at": 1.34,
+     "taille": 110
+    },
+    {
+     "texte": "RECORD",
+     "couleur": "rouge",
+     "at": 3.4,
+     "taille": 140
+    }
+   ],
+   "duree": 4.89
+  },
+  {
+   "type": "joueur",
+   "prenom": "CARLO",
+   "nom": "ANCELOTTI",
+   "infos": "JOUEUR PUIS ENTRAÎNEUR",
+   "maillot": {
+    "couleur": "#d6111e",
+    "manches": "#d6111e",
+    "motif": "rayures",
+    "rayure": "noir",
+    "col": "noir",
+    "logo": "milan.png"
+   },
+   "stats": [],
+   "duree": 4.49
+  },
+  {
+   "type": "frise",
+   "surtitre": "SA CARRIÈRE DE JOUEUR",
+   "entete": "JOUEUR",
+   "etapes": [
+    {
+     "d": "PARME",
+     "t": "1ER CLUB",
+     "c": "jaune",
+     "at": 0.2
+    },
+    {
+     "d": "ROMA",
+     "t": "2E CLUB",
+     "c": "#f0bc42",
+     "at": 0.9
+    },
+    {
+     "d": "MILAN",
+     "t": "AVEC SACCHI",
+     "c": "#d6111e",
+     "at": 1.9
+    }
+   ],
+   "duree": 3.27
+  },
+  {
+   "type": "stat",
+   "surtitre": "COUPE DES CLUBS CHAMPIONS",
+   "sous": "2 COUPES D'EUROPE",
+   "petit": "COMME JOUEUR",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "milan.png"
+   },
+   "grand": "1989 · 1990",
+   "duree": 5.59
+  },
+  {
+   "type": "titre",
+   "surtitre": "REGGIANA · SERIE B",
+   "lignes": [
+    {
+     "texte": "ENTRAÎNEUR",
+     "couleur": "blanc",
+     "at": 0.25,
+     "taille": 150
+    },
+    {
+     "texte": "MONTÉE EN SERIE A",
+     "couleur": "or",
+     "at": 3.2,
+     "taille": 120
+    }
+   ],
+   "duree": 4.65
+  },
+  {
+   "type": "stat",
+   "surtitre": "JUVENTUS · 1999-2001",
+   "sous": "EN SERIE A",
+   "petit": "PUIS IL EST RENVOYÉ",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "juventus.png"
+   },
+   "grand": "2 FOIS 2E",
+   "duree": 4.07
+  },
+  {
+   "type": "score",
+   "surtitre": "FINALE C1 · 28 MAI 2003",
+   "e1": {
+    "nom": "MILAN",
+    "couleur": "#d6111e",
+    "ecusson": [
+     "#d6111e",
+     "noir"
+    ],
+    "lettre": "M",
+    "logo": "milan.png"
+   },
+   "e2": {
+    "nom": "JUVENTUS",
+    "couleur": "blanc",
+    "ecusson": [
+     "noir",
+     "blanc"
+    ],
+    "lettre": "J",
+    "logo": "juventus.png"
+   },
+   "maxMin": 120,
+   "fixe": [
+    0,
+    0
+   ],
+   "finCurseur": 1.8,
+   "tampon": {
+    "texte": "3-2 AUX TIRS AU BUT",
+    "fond": "or",
+    "texteC": "fond",
+    "at": 2.7
+   },
+   "duree": 3.79
+  },
+  {
+   "type": "score",
+   "surtitre": "FINALE C1 · 25 MAI 2005 · ISTANBUL",
+   "e1": {
+    "nom": "MILAN",
+    "couleur": "#d6111e",
+    "ecusson": [
+     "#d6111e",
+     "noir"
+    ],
+    "lettre": "M",
+    "logo": "milan.png"
+   },
+   "e2": {
+    "nom": "LIVERPOOL",
+    "couleur": "#c8102e",
+    "ecusson": [
+     "#c8102e"
+    ],
+    "lettre": "L",
+    "logo": "liverpool.png"
+   },
+   "maxMin": 120,
+   "fixe": [
+    3,
+    3
+   ],
+   "finCurseur": 2.0,
+   "tampon": {
+    "texte": "PERDUE AUX TIRS AU BUT",
+    "fond": "rouge",
+    "texteC": "blanc",
+    "at": 4.42
+   },
+   "duree": 5.63
+  },
+  {
+   "type": "score",
+   "surtitre": "FINALE C1 · 23 MAI 2007 · ATHÈNES",
+   "e1": {
+    "nom": "MILAN",
+    "couleur": "#d6111e",
+    "ecusson": [
+     "#d6111e",
+     "noir"
+    ],
+    "lettre": "M",
+    "logo": "milan.png"
+   },
+   "e2": {
+    "nom": "LIVERPOOL",
+    "couleur": "#c8102e",
+    "ecusson": [
+     "#c8102e"
+    ],
+    "lettre": "L",
+    "logo": "liverpool.png"
+   },
+   "maxMin": 90,
+   "buts": [
+    {
+     "equipe": 1,
+     "minute": 45,
+     "label": "45'",
+     "buteur": "Inzaghi",
+     "at": 1.96
+    },
+    {
+     "equipe": 1,
+     "minute": 82,
+     "label": "82'",
+     "buteur": "Inzaghi ",
+     "at": 2.46
+    },
+    {
+     "equipe": 2,
+     "minute": 89,
+     "label": "89'",
+     "buteur": "Kuyt",
+     "at": 2.96
+    }
+   ],
+   "finCurseur": 3.46,
+   "duree": 3.97
+  },
+  {
+   "type": "frise",
+   "surtitre": "CHAMPION PARTOUT",
+   "entete": "CHAMPION",
+   "etapes": [
+    {
+     "d": "ANGLETERRE",
+     "t": "CHELSEA · 2010",
+     "c": "#5b8def",
+     "at": 2.26
+    },
+    {
+     "d": "FRANCE",
+     "t": "PARIS · 2013",
+     "c": "bleu",
+     "at": 3.04
+    },
+    {
+     "d": "ALLEMAGNE",
+     "t": "BAYERN · 2017",
+     "c": "rouge",
+     "at": 3.64
+    },
+    {
+     "d": "ESPAGNE",
+     "t": "REAL · 2022",
+     "c": "blanc",
+     "at": 4.52
+    }
+   ],
+   "duree": 5.51
+  },
+  {
+   "type": "stat",
+   "surtitre": "UNE PREMIÈRE",
+   "sous": "GRANDS CHAMPIONNATS",
+   "petit": "PREMIER À LE FAIRE",
+   "grand": "5 SUR 5",
+   "duree": 3.91
+  },
+  {
+   "type": "stat",
+   "surtitre": "LIGUE DES CHAMPIONS",
+   "sous": "AVEC LE REAL",
+   "petit": "2014 · 2022 · 2024",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "real-madrid.png"
+   },
+   "grand": "3 C1",
+   "duree": 6.43
+  },
+  {
+   "type": "stat",
+   "surtitre": "MAI 2025",
+   "sous": "SÉLECTIONNEUR",
+   "petit": "NOMMÉ LE 12 MAI 2025",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "bresil.png"
+   },
+   "grand": "BRÉSIL",
+   "duree": 3.11
+  },
+  {
+   "type": "score",
+   "surtitre": "MONDIAL 2026 · 8E DE FINALE",
+   "e1": {
+    "nom": "NORVÈGE",
+    "couleur": "rouge",
+    "ecusson": [
+     "rouge"
+    ],
+    "lettre": "N",
+    "logo": "norvege.png",
+    "drapeau": true
+   },
+   "e2": {
+    "nom": "BRÉSIL",
+    "couleur": "jaune",
+    "ecusson": [
+     "jaune"
+    ],
+    "lettre": "B",
+    "logo": "bresil.png",
+    "drapeau": true
+   },
+   "maxMin": 90,
+   "fixe": [
+    2,
+    1
+   ],
+   "finCurseur": 1.5,
+   "tampon": {
+    "texte": "ÉLIMINÉ",
+    "fond": "rouge",
+    "texteC": "blanc",
+    "at": 3.48
+   },
+   "duree": 6.29
+  },
+  {
+   "type": "stat",
+   "surtitre": "AUJOURD'HUI",
+   "sous": "FIN DE CONTRAT",
+   "petit": "AVEC LE BRÉSIL",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "bresil.png"
+   },
+   "grand": "2030",
+   "duree": 3.31
+  },
+  {
+   "type": "cta",
+   "ligne1": "LE PLUS GRAND",
+   "ligne2": "COACH ITALIEN ?",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "milan.png"
+   },
+   "duree": 6.98
+  }
+ ]
+}

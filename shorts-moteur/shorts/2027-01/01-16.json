@@ -1,0 +1,381 @@
+{
+ "fichier": "Short_Del_Piero",
+ "titre_youtube": "Del Piero : 290 buts, et il est resté en Serie B ⚪⚫",
+ "description": "Arrivé à 18 ans à Turin, Alessandro Del Piero gagne la Ligue des champions et l'Intercontinentale en 1996, revient d'une grave blessure, marque en demi-finale du Mondial 2006, puis reste avec la Juve en Serie B. 290 buts et 705 matchs, deux records du club. #DelPiero #Juventus #SerieA #CalcioItaliano #Italie",
+ "sources": [
+  "https://sport.sky.it/calcio/serie-a/2020/04/03/del-piero-carriera",
+  "https://www.ilpost.it/2024/11/09/del-piero-compleanno-primi-anni-carriera/",
+  "https://www.uefa.com/uefachampionsleague/news/01ff-0e7e6ec28d07-2dc589e0556e-1000--1995-96-afc-ajax-1-1-juventus-juve-win-4-2-on-pens-report/",
+  "https://www.juventus.com/it/club/la-storia/la-juve-in-cima-al-mondo",
+  "https://www.espn.com/soccer/match/_/gameId/191978",
+  "https://www.dfb.de/en/data-center/fifa-world-cup/2006-in-germany/final/italy-france-52",
+  "https://sport.sky.it/calcio/2015/09/22/juventus-frosinone-la-gara-dei-200-gol-di-del-piero",
+  "https://sport.sky.it/calcio/2008/12/24/del_piero_re_del_gol",
+  "https://www.goal.com/en/news/juventus-all-time-top-scorers-del-piero-dybala/blt36f785a86f706f6c",
+  "https://www.uefa.com/news/0201-0e7ef2a2d845-c003e1634937-1000--next-stop-sydney-for-del-piero",
+  "https://www.skysports.com/football/news/11095/9445356/indian-super-league-alessandro-del-piero-to-play-for-delhi-dynamos-franchise"
+ ],
+ "scenes": [
+  {
+   "type": "accroche",
+   "surtitre": "JUVENTUS · RECORD",
+   "lignes": [
+    {
+     "texte": "290",
+     "couleur": "or",
+     "at": 0.45,
+     "taille": 190,
+     "pop": true
+    },
+    {
+     "texte": "BUTS",
+     "couleur": "blanc",
+     "at": 0.93,
+     "taille": 150
+    },
+    {
+     "texte": "PERSONNE MIEUX",
+     "couleur": "blanc",
+     "at": 3.07,
+     "taille": 110
+    }
+   ],
+   "duree": 4.52
+  },
+  {
+   "type": "joueur",
+   "prenom": "ALESSANDRO",
+   "nom": "DEL PIERO",
+   "infos": "ARRIVÉ DE PADOUE EN 1993",
+   "maillot": {
+    "couleur": "blanc",
+    "manches": "blanc",
+    "motif": "rayures",
+    "rayure": "noir",
+    "col": "noir",
+    "logo": "juventus.png"
+   },
+   "stats": [
+    {
+     "v": 18,
+     "l": "ANS",
+     "at": 4.1
+    }
+   ],
+   "duree": 6.23
+  },
+  {
+   "type": "score",
+   "surtitre": "FINALE C1 · 22 MAI 1996 · ROME",
+   "e1": {
+    "nom": "AJAX",
+    "couleur": "rouge",
+    "ecusson": [
+     "rouge"
+    ],
+    "lettre": "A",
+    "logo": "ajax.png"
+   },
+   "e2": {
+    "nom": "JUVENTUS",
+    "couleur": "blanc",
+    "ecusson": [
+     "noir",
+     "blanc"
+    ],
+    "lettre": "J",
+    "logo": "juventus.png"
+   },
+   "maxMin": 120,
+   "fixe": [
+    1,
+    1
+   ],
+   "finCurseur": 1.8,
+   "tampon": {
+    "texte": "4-2 AUX TIRS AU BUT",
+    "fond": "or",
+    "texteC": "fond",
+    "at": 3.12
+   },
+   "duree": 4.49
+  },
+  {
+   "type": "score",
+   "surtitre": "INTERCONTINENTALE · 26 NOV. 1996",
+   "e1": {
+    "nom": "JUVENTUS",
+    "couleur": "blanc",
+    "ecusson": [
+     "noir",
+     "blanc"
+    ],
+    "lettre": "J",
+    "logo": "juventus.png"
+   },
+   "e2": {
+    "nom": "RIVER PLATE",
+    "couleur": "blanc",
+    "ecusson": [
+     "blanc",
+     "rouge"
+    ],
+    "lettre": "R"
+   },
+   "maxMin": 90,
+   "fixe": [
+    1,
+    0
+   ],
+   "finCurseur": 1.6,
+   "tampon": {
+    "texte": "BUT DE DEL PIERO",
+    "fond": "or",
+    "texteC": "fond",
+    "at": 1.42
+   },
+   "duree": 4.33
+  },
+  {
+   "type": "titre",
+   "surtitre": "8 NOVEMBRE 1998 · UDINE",
+   "lignes": [
+    {
+     "texte": "LE GENOU",
+     "couleur": "blanc",
+     "at": 3.68,
+     "taille": 160
+    },
+    {
+     "texte": "LÂCHE",
+     "couleur": "rouge",
+     "at": 3.98,
+     "taille": 180,
+     "pop": true
+    }
+   ],
+   "duree": 4.95
+  },
+  {
+   "type": "titre",
+   "surtitre": "1998-1999",
+   "lignes": [
+    {
+     "texte": "DES MOIS",
+     "couleur": "blanc",
+     "at": 0.92,
+     "taille": 160
+    },
+    {
+     "texte": "SANS JOUER",
+     "couleur": "or",
+     "at": 1.42,
+     "taille": 150
+    }
+   ],
+   "duree": 2.29
+  },
+  {
+   "type": "score",
+   "surtitre": "MONDIAL · DEMI-FINALE · 4 JUIL. 2006",
+   "e1": {
+    "nom": "ALLEMAGNE",
+    "couleur": "blanc",
+    "ecusson": [
+     "blanc"
+    ],
+    "lettre": "A",
+    "logo": "allemagne.png",
+    "drapeau": true
+   },
+   "e2": {
+    "nom": "ITALIE",
+    "couleur": "bleu",
+    "ecusson": [
+     "bleu"
+    ],
+    "lettre": "I",
+    "logo": "italie.png",
+    "drapeau": true
+   },
+   "maxMin": 120,
+   "buts": [
+    {
+     "equipe": 2,
+     "minute": 119,
+     "label": "119'",
+     "buteur": "Grosso",
+     "at": 2.04
+    },
+    {
+     "equipe": 2,
+     "minute": 120,
+     "label": "120'",
+     "buteur": "Del Piero",
+     "at": 2.74
+    }
+   ],
+   "finCurseur": 3.24,
+   "duree": 6.29
+  },
+  {
+   "type": "score",
+   "surtitre": "FINALE · 9 JUILLET 2006",
+   "e1": {
+    "nom": "ITALIE",
+    "couleur": "bleu",
+    "ecusson": [
+     "bleu"
+    ],
+    "lettre": "I",
+    "logo": "italie.png",
+    "drapeau": true
+   },
+   "e2": {
+    "nom": "FRANCE",
+    "couleur": "blanc",
+    "ecusson": [
+     "blanc"
+    ],
+    "lettre": "F",
+    "logo": "france.png",
+    "drapeau": true
+   },
+   "maxMin": 120,
+   "fixe": [
+    1,
+    1
+   ],
+   "finCurseur": 1.5,
+   "tampon": {
+    "texte": "5-3 AUX TIRS AU BUT",
+    "fond": "or",
+    "texteC": "fond",
+    "at": 0.9
+   },
+   "duree": 3.13
+  },
+  {
+   "type": "stat",
+   "surtitre": "SERIE B · 2006-07",
+   "sous": "EN SERIE B",
+   "petit": "CHAMPION DU MONDE",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "juventus.png"
+   },
+   "grand": "IL RESTE",
+   "duree": 4.11
+  },
+  {
+   "type": "stat",
+   "surtitre": "SERIE B · 2006-07",
+   "sous": "BUTS",
+   "petit": "MEILLEUR BUTEUR",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "juventus.png"
+   },
+   "compte": {
+    "val": 20,
+    "suffixe": ""
+   },
+   "duree": 2.96
+  },
+  {
+   "type": "stat",
+   "surtitre": "SERIE A · 2007-08",
+   "sous": "BUTS",
+   "petit": "MEILLEUR BUTEUR",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "juventus.png"
+   },
+   "compte": {
+    "val": 21,
+    "suffixe": ""
+   },
+   "duree": 3.94
+  },
+  {
+   "type": "stat",
+   "surtitre": "RECORD DU CLUB",
+   "sous": "MATCHS",
+   "petit": "AVEC LA JUVENTUS",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "juventus.png"
+   },
+   "compte": {
+    "val": 705,
+    "suffixe": ""
+   },
+   "duree": 4.55
+  },
+  {
+   "type": "frise",
+   "surtitre": "APRÈS LA JUVE",
+   "entete": "LE VOYAGE",
+   "etapes": [
+    {
+     "d": "2012",
+     "t": "SYDNEY",
+     "c": "bleu_ciel",
+     "at": 1.94
+    },
+    {
+     "d": "2014",
+     "t": "DELHI",
+     "c": "orange",
+     "at": 2.9
+    }
+   ],
+   "duree": 3.73
+  },
+  {
+   "type": "titre",
+   "surtitre": "AUJOURD'HUI",
+   "lignes": [
+    {
+     "texte": "CONSULTANT",
+     "couleur": "or",
+     "at": 1.44,
+     "taille": 160,
+     "pop": true
+    },
+    {
+     "texte": "À LA TÉLÉ",
+     "couleur": "blanc",
+     "at": 2.32,
+     "taille": 140
+    }
+   ],
+   "duree": 3.57
+  },
+  {
+   "type": "cta",
+   "ligne1": "LE PLUS GRAND",
+   "ligne2": "DE LA JUVE ?",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "juventus.png"
+   },
+   "duree": 5.38
+  }
+ ]
+}

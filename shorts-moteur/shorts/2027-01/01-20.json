@@ -1,0 +1,397 @@
+{
+ "fichier": "Short_Hellas_Verona_1985",
+ "titre_youtube": "Hellas Verona 1985 : le scudetto le plus fou de l'histoire 💛💙",
+ "description": "Il y a 42 ans jour pour jour, le Hellas Verona d'Osvaldo Bagnoli faisait 0-0 à Naples sur la route d'un titre historique : victoire contre le Napoli de Maradona, contre la Juve, arbitres tirés au sort, scudetto à Bergame le 12 mai 1985. Le seul de l'histoire du club. #HellasVerona #Scudetto #SerieA #CalcioItaliano #Bagnoli",
+ "sources": [
+  "https://www.goal.com/it/notizie/verona-bagnoli-scudetto-1984-85/1di3fmjc5msbd1cgotpyly6by6",
+  "https://larena.it/rubriche/approfondimenti/scudetto-hellas-verona-1984-1985-1.10699834",
+  "https://cnn.com/2025/05/23/sport/hellas-verona-1984-85-serie-a-italy-spt-intl",
+  "https://www.gazzetta.it/Calcio/Serie-A/Verona/11-05-2025/scudetto-al-verona-nel-1985-la-festa-al-bentegodi.shtml",
+  "https://archivio.unita.news/assets/main/1985/01/22/page_015.pdf",
+  "https://www.goal.com/it/notizie/elkjaer-nella-leggenda-della-serie-a-il-goal-senza-scarpa-in/ly44c5y01ojg1a2aiwv3rwbyi",
+  "https://guerinsportivo.it/news/il-cuoio/2025/10/24-8476338/verona-juventus_e_quel_derby_italiano_in_coppa_dei_campioni",
+  "https://www.ansa.it/sito/notizie/sport/calcio/2026/07/17/addio-a-osvaldo-bagnoli-allenatore-dello-scudetto-del-verona-dell85_3bba6cf7-2d6f-4d91-801a-5b70408ded26.html",
+  "https://sport.sky.it/calcio/serie-a/2026/07/17/osvaldo-bagnoli-morto",
+  "https://www.gazzetta.it/Calcio/Serie-A/Verona/11-05-2026/puscasiu-retrocessione-colpa-nostra-hellas-verona-il-piano-per-tornare-in-a.shtml"
+ ],
+ "scenes": [
+  {
+   "type": "accroche",
+   "surtitre": "SERIE A · 1984-85",
+   "lignes": [
+    {
+     "texte": "PETIT CLUB",
+     "couleur": "blanc",
+     "at": 0.6,
+     "taille": 150
+    },
+    {
+     "texte": "CHAMPION",
+     "couleur": "or",
+     "at": 1.6,
+     "taille": 180,
+     "pop": true
+    },
+    {
+     "texte": "D'ITALIE",
+     "couleur": "bleu",
+     "at": 2.46,
+     "taille": 140
+    }
+   ],
+   "duree": 5.21
+  },
+  {
+   "type": "stat",
+   "surtitre": "SAISON 1984-85",
+   "sous": "VERONA",
+   "petit": "LE MIRACLE DE 1985",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "hellas-verona.png"
+   },
+   "grand": "HELLAS",
+   "duree": 3.69
+  },
+  {
+   "type": "joueur",
+   "prenom": "OSVALDO",
+   "nom": "BAGNOLI",
+   "infos": "L'ENTRAÎNEUR DU TITRE",
+   "maillot": {
+    "couleur": "#1d3f8f",
+    "manches": "#1d3f8f",
+    "col": "#f5c518",
+    "logo": "hellas-verona.png"
+   },
+   "stats": [],
+   "duree": 7.67
+  },
+  {
+   "type": "titre",
+   "surtitre": "1983 · 1984",
+   "lignes": [
+    {
+     "texte": "2 FINALES",
+     "couleur": "blanc",
+     "at": 1.16,
+     "taille": 160
+    },
+    {
+     "texte": "PERDUES",
+     "couleur": "rouge",
+     "at": 1.58,
+     "taille": 170,
+     "pop": true
+    }
+   ],
+   "duree": 3.09
+  },
+  {
+   "type": "score",
+   "surtitre": "1RE JOURNÉE · 16 SEPT. 1984",
+   "e1": {
+    "nom": "VERONA",
+    "couleur": "#f5c518",
+    "ecusson": [
+     "#1d3f8f",
+     "#f5c518"
+    ],
+    "lettre": "V",
+    "logo": "hellas-verona.png"
+   },
+   "e2": {
+    "nom": "NAPOLI",
+    "couleur": "bleu_ciel",
+    "ecusson": [
+     "bleu_ciel"
+    ],
+    "lettre": "N",
+    "logo": "napoli.png"
+   },
+   "maxMin": 90,
+   "fixe": [
+    3,
+    1
+   ],
+   "finCurseur": 1.5,
+   "tampon": {
+    "texte": "LE NAPOLI DE MARADONA",
+    "fond": "or",
+    "texteC": "fond",
+    "at": 3.72
+   },
+   "duree": 4.45
+  },
+  {
+   "type": "score",
+   "surtitre": "14 OCTOBRE 1984",
+   "e1": {
+    "nom": "VERONA",
+    "couleur": "#f5c518",
+    "ecusson": [
+     "#1d3f8f",
+     "#f5c518"
+    ],
+    "lettre": "V",
+    "logo": "hellas-verona.png"
+   },
+   "e2": {
+    "nom": "JUVENTUS",
+    "couleur": "blanc",
+    "ecusson": [
+     "noir",
+     "blanc"
+    ],
+    "lettre": "J",
+    "logo": "juventus.png"
+   },
+   "maxMin": 90,
+   "fixe": [
+    2,
+    0
+   ],
+   "finCurseur": 1.5,
+   "tampon": {
+    "texte": "ELKJÆR SANS CHAUSSURE",
+    "fond": "or",
+    "texteC": "fond",
+    "at": 3.18
+   },
+   "duree": 5.91
+  },
+  {
+   "type": "titre",
+   "surtitre": "UNE SEULE FOIS",
+   "lignes": [
+    {
+     "texte": "ARBITRES",
+     "couleur": "blanc",
+     "at": 1.6,
+     "taille": 160
+    },
+    {
+     "texte": "TIRÉS AU SORT",
+     "couleur": "or",
+     "at": 2.4,
+     "taille": 150,
+     "pop": true
+    }
+   ],
+   "duree": 5.05
+  },
+  {
+   "type": "score",
+   "surtitre": "20 JANVIER 1985 · NAPLES",
+   "e1": {
+    "nom": "NAPOLI",
+    "couleur": "bleu_ciel",
+    "ecusson": [
+     "bleu_ciel"
+    ],
+    "lettre": "N",
+    "logo": "napoli.png"
+   },
+   "e2": {
+    "nom": "VERONA",
+    "couleur": "#f5c518",
+    "ecusson": [
+     "#1d3f8f",
+     "#f5c518"
+    ],
+    "lettre": "V",
+    "logo": "hellas-verona.png"
+   },
+   "maxMin": 90,
+   "fixe": [
+    0,
+    0
+   ],
+   "finCurseur": 2.0,
+   "tampon": {
+    "texte": "PLUS DE 80 000 FANS",
+    "fond": "or",
+    "texteC": "fond",
+    "at": 6.8
+   },
+   "duree": 8.85
+  },
+  {
+   "type": "score",
+   "surtitre": "12 MAI 1985 · BERGAME",
+   "e1": {
+    "nom": "ATALANTA",
+    "couleur": "bleu",
+    "ecusson": [
+     "bleu"
+    ],
+    "lettre": "A",
+    "logo": "atalanta.png"
+   },
+   "e2": {
+    "nom": "VERONA",
+    "couleur": "#f5c518",
+    "ecusson": [
+     "#1d3f8f",
+     "#f5c518"
+    ],
+    "lettre": "V",
+    "logo": "hellas-verona.png"
+   },
+   "maxMin": 90,
+   "fixe": [
+    1,
+    1
+   ],
+   "finCurseur": 1.5,
+   "tampon": {
+    "texte": "CHAMPION !",
+    "fond": "or",
+    "texteC": "fond",
+    "at": 4.4
+   },
+   "flash": 4.4,
+   "duree": 5.23
+  },
+  {
+   "type": "stat",
+   "surtitre": "BILAN · 30 MATCHS",
+   "sous": "+4 SUR LE TORINO",
+   "petit": "43 POINTS",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "hellas-verona.png"
+   },
+   "grand": "2 DÉFAITES",
+   "duree": 4.67
+  },
+  {
+   "type": "titre",
+   "surtitre": "1985",
+   "lignes": [
+    {
+     "texte": "SEUL",
+     "couleur": "blanc",
+     "at": 0.86,
+     "taille": 160
+    },
+    {
+     "texte": "SCUDETTO",
+     "couleur": "or",
+     "at": 1.06,
+     "taille": 180,
+     "pop": true
+    },
+    {
+     "texte": "DU CLUB",
+     "couleur": "blanc",
+     "at": 2.24,
+     "taille": 130
+    }
+   ],
+   "flash": 1.06,
+   "eclats": true,
+   "duree": 3.07
+  },
+  {
+   "type": "score",
+   "surtitre": "COUPE DES CHAMPIONS · 1985",
+   "e1": {
+    "nom": "JUVENTUS",
+    "couleur": "blanc",
+    "ecusson": [
+     "noir",
+     "blanc"
+    ],
+    "lettre": "J",
+    "logo": "juventus.png"
+   },
+   "e2": {
+    "nom": "VERONA",
+    "couleur": "#f5c518",
+    "ecusson": [
+     "#1d3f8f",
+     "#f5c518"
+    ],
+    "lettre": "V",
+    "logo": "hellas-verona.png"
+   },
+   "maxMin": 90,
+   "fixe": [
+    2,
+    0
+   ],
+   "finCurseur": 1.5,
+   "tampon": {
+    "texte": "ÉLIMINÉ",
+    "fond": "rouge",
+    "texteC": "blanc",
+    "at": 1.62
+   },
+   "duree": 3.43
+  },
+  {
+   "type": "titre",
+   "surtitre": "23 FÉVRIER 1991",
+   "lignes": [
+    {
+     "texte": "FAILLITE",
+     "couleur": "rouge",
+     "at": 2.34,
+     "taille": 180,
+     "pop": true
+    }
+   ],
+   "duree": 3.45
+  },
+  {
+   "type": "stat",
+   "surtitre": "17 JUILLET 2026",
+   "sous": "NOUS QUITTE",
+   "petit": "À 91 ANS",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "hellas-verona.png"
+   },
+   "grand": "BAGNOLI",
+   "duree": 3.87
+  },
+  {
+   "type": "stat",
+   "surtitre": "AUJOURD'HUI",
+   "sous": "SAISON 2026-27",
+   "petit": "RELÉGUÉ EN 2026",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "hellas-verona.png"
+   },
+   "grand": "SERIE B",
+   "duree": 2.67
+  },
+  {
+   "type": "cta",
+   "ligne1": "UN PETIT CLUB",
+   "ligne2": "CHAMPION ?",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "hellas-verona.png"
+   },
+   "duree": 5.22
+  }
+ ]
+}

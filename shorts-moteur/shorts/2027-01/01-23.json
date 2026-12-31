@@ -1,0 +1,364 @@
+{
+ "fichier": "Short_Gigi_Riva",
+ "titre_youtube": "Gigi Riva : 35 buts avec l'Italie, record jamais battu ⚡",
+ "description": "Orphelin, arrivé à 19 ans en Sardaigne, deux jambes cassées, champion d'Europe 1968, buteur du match du siècle contre l'Allemagne, et le seul scudetto de l'histoire de Cagliari en 1970. Gigi Riva nous a quittés le 22 janvier 2024 ; son record de 35 buts avec l'Italie tient toujours. #GigiRiva #Cagliari #Italie #CalcioItaliano #RomboDiTuono",
+ "sources": [
+  "https://figc.it/en/fans/news/happy-birthday-to-roar-of-thunder-gigi-riva-lsdzdpc7",
+  "https://sport.sky.it/calcio/2014/11/05/compleanno_gigi_riva_70_anni",
+  "https://fifa.com/en/news/articles/gigi-riva-italy-cagliari-dies-passes-away",
+  "https://bbc.com/sport/football/68064258",
+  "https://uefa.com/uefaeuro/history/news/0253-0d7bd1acf91a-9eeb61ade2f6-1000--riva-return-inspires-italy-triumph-in-1968",
+  "https://sport.sky.it/calcio/2010/04/08/cagliari_festa_scudetto_40_anni_riva",
+  "https://fifa.com/en/tournaments/mens/worldcup/articles/italy-germany-mexico-1970",
+  "https://guerinsportivo.it/news/calcio/2016/10/13-1143155/gigi_riva_brera_e_il_boia_del_prater",
+  "https://cagliaricalcio.com/news/per-sempre-gigi-riva",
+  "https://reuters.com/sports/soccer/record-italy-goalscorer-gigi-riva-dies-aged-79-2024-01-22",
+  "https://sport.sky.it/calcio/serie-a/2024/01/22/gigi-riva-morto"
+ ],
+ "scenes": [
+  {
+   "type": "accroche",
+   "surtitre": "NAZIONALE · RECORD",
+   "lignes": [
+    {
+     "texte": "35 BUTS",
+     "couleur": "or",
+     "at": 0.45,
+     "taille": 180,
+     "pop": true
+    },
+    {
+     "texte": "AVEC L'ITALIE",
+     "couleur": "blanc",
+     "at": 1.81,
+     "taille": 130
+    },
+    {
+     "texte": "JAMAIS BATTU",
+     "couleur": "bleu",
+     "at": 4.03,
+     "taille": 130
+    }
+   ],
+   "duree": 5.82
+  },
+  {
+   "type": "joueur",
+   "prenom": "GIGI",
+   "nom": "RIVA",
+   "infos": "NÉ EN 1944 · LAC MAJEUR",
+   "maillot": {
+    "couleur": "#1d3f8f",
+    "manches": "#1d3f8f",
+    "motif": "rayures",
+    "rayure": "#c8102e",
+    "col": "blanc",
+    "logo": "cagliari.png"
+   },
+   "stats": [],
+   "duree": 3.71
+  },
+  {
+   "type": "stat",
+   "surtitre": "1963 · SERIE B",
+   "sous": "À 19 ANS",
+   "petit": "EN SARDAIGNE",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "cagliari.png"
+   },
+   "grand": "CAGLIARI",
+   "duree": 5.19
+  },
+  {
+   "type": "titre",
+   "surtitre": "CAGLIARI · 1964",
+   "lignes": [
+    {
+     "texte": "MONTÉE",
+     "couleur": "blanc",
+     "at": 0.52,
+     "taille": 160
+    },
+    {
+     "texte": "EN SERIE A",
+     "couleur": "or",
+     "at": 1.08,
+     "taille": 160,
+     "pop": true
+    }
+   ],
+   "duree": 3.13
+  },
+  {
+   "type": "titre",
+   "surtitre": "27 MARS 1967",
+   "lignes": [
+    {
+     "texte": "JAMBE GAUCHE",
+     "couleur": "blanc",
+     "at": 2.3,
+     "taille": 150
+    },
+    {
+     "texte": "CASSÉE",
+     "couleur": "rouge",
+     "at": 1.86,
+     "taille": 180,
+     "pop": true
+    }
+   ],
+   "duree": 4.07
+  },
+  {
+   "type": "score",
+   "surtitre": "EURO · FINALE · 10 JUIN 1968",
+   "e1": {
+    "nom": "ITALIE",
+    "couleur": "bleu",
+    "ecusson": [
+     "bleu"
+    ],
+    "lettre": "I",
+    "logo": "italie.png",
+    "drapeau": true
+   },
+   "e2": {
+    "nom": "YOUGOSLAVIE",
+    "couleur": "blanc",
+    "ecusson": [
+     "bleu",
+     "rouge"
+    ],
+    "lettre": "Y"
+   },
+   "maxMin": 90,
+   "buts": [
+    {
+     "equipe": 1,
+     "minute": 12,
+     "label": "12'",
+     "buteur": "Riva",
+     "at": 2.84
+    },
+    {
+     "equipe": 1,
+     "minute": 31,
+     "label": "31'",
+     "buteur": "Anastasi",
+     "at": 3.54
+    }
+   ],
+   "finCurseur": 4.04,
+   "tampon": {
+    "texte": "CHAMPIONS D'EUROPE",
+    "fond": "or",
+    "texteC": "fond",
+    "at": 4.92
+   },
+   "duree": 6.13
+  },
+  {
+   "type": "score",
+   "surtitre": "12 AVRIL 1970 · SCUDETTO",
+   "e1": {
+    "nom": "CAGLIARI",
+    "couleur": "#c8102e",
+    "ecusson": [
+     "#c8102e",
+     "#1d3f8f"
+    ],
+    "lettre": "C",
+    "logo": "cagliari.png"
+   },
+   "e2": {
+    "nom": "BARI",
+    "couleur": "blanc",
+    "ecusson": [
+     "rouge",
+     "blanc"
+    ],
+    "lettre": "B"
+   },
+   "maxMin": 90,
+   "fixe": [
+    2,
+    0
+   ],
+   "finCurseur": 1.5,
+   "tampon": {
+    "texte": "SEUL TITRE DU CLUB",
+    "fond": "or",
+    "texteC": "fond",
+    "at": 4.52
+   },
+   "flash": 4.52,
+   "duree": 7.11
+  },
+  {
+   "type": "stat",
+   "surtitre": "SERIE A · 1969-70",
+   "sous": "MEILLEUR BUTEUR",
+   "petit": "21 BUTS",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "cagliari.png"
+   },
+   "grand": "3E FOIS",
+   "duree": 3.79
+  },
+  {
+   "type": "score",
+   "surtitre": "MONDIAL 1970 · 17 JUIN",
+   "e1": {
+    "nom": "ITALIE",
+    "couleur": "bleu",
+    "ecusson": [
+     "bleu"
+    ],
+    "lettre": "I",
+    "logo": "italie.png",
+    "drapeau": true
+   },
+   "e2": {
+    "nom": "RFA",
+    "couleur": "blanc",
+    "ecusson": [
+     "blanc"
+    ],
+    "lettre": "R",
+    "logo": "allemagne.png",
+    "drapeau": true
+   },
+   "maxMin": 120,
+   "fixe": [
+    4,
+    3
+   ],
+   "marqueur": {
+    "minute": 104,
+    "at": 2.14,
+    "couleur": "or"
+   },
+   "finCurseur": 2.64,
+   "tampon": {
+    "texte": "BUT DE RIVA À LA 104E",
+    "fond": "or",
+    "texteC": "fond",
+    "at": 3.18
+   },
+   "duree": 5.89
+  },
+  {
+   "type": "titre",
+   "surtitre": "31 OCTOBRE 1970 · VIENNE",
+   "lignes": [
+    {
+     "texte": "JAMBE DROITE",
+     "couleur": "blanc",
+     "at": 3.7,
+     "taille": 150
+    },
+    {
+     "texte": "CASSÉE",
+     "couleur": "rouge",
+     "at": 3.36,
+     "taille": 180,
+     "pop": true
+    }
+   ],
+   "duree": 4.71
+  },
+  {
+   "type": "stat",
+   "surtitre": "FIDÈLE À LA SARDAIGNE",
+   "sous": "À LA JUVENTUS",
+   "petit": "IL RESTE À CAGLIARI",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "juventus.png"
+   },
+   "grand": "NON",
+   "duree": 4.31
+  },
+  {
+   "type": "stat",
+   "surtitre": "RECORD DU CLUB",
+   "sous": "BUTS",
+   "petit": "AVEC CAGLIARI",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "cagliari.png"
+   },
+   "compte": {
+    "val": 208,
+    "suffixe": ""
+   },
+   "duree": 4.05
+  },
+  {
+   "type": "titre",
+   "surtitre": "1990-2013 · NAZIONALE",
+   "lignes": [
+    {
+     "texte": "TEAM MANAGER",
+     "couleur": "blanc",
+     "at": 1.16,
+     "taille": 140
+    },
+    {
+     "texte": "CHAMPION 2006",
+     "couleur": "or",
+     "at": 3.86,
+     "taille": 150,
+     "pop": true
+    }
+   ],
+   "duree": 4.89
+  },
+  {
+   "type": "titre",
+   "surtitre": "22 JANVIER 2024",
+   "lignes": [
+    {
+     "texte": "GIGI RIVA",
+     "couleur": "blanc",
+     "at": 0.68,
+     "taille": 160
+    },
+    {
+     "texte": "1944 - 2024",
+     "couleur": "or",
+     "at": 3.26,
+     "taille": 140
+    }
+   ],
+   "duree": 4.61
+  },
+  {
+   "type": "cta",
+   "ligne1": "QUI BATTRA",
+   "ligne2": "SON RECORD ?",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "italie.png"
+   },
+   "duree": 5.08
+  }
+ ]
+}

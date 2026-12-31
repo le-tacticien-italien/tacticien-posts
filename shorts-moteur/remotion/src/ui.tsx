@@ -147,8 +147,8 @@ export const Ecusson: React.FC<{ couleurs: string[]; lettre: string; taille?: nu
         />
       </div>
     ) : (
-      logo === "juventus.png" ? (
-        // écusson noir : posé sur un disque blanc pour rester lisible sur le fond bleu foncé
+      ["juventus.png", "tottenham.png"].includes(logo) ? (
+        // écusson noir ou bleu nuit (Juventus, Tottenham) : posé sur un disque blanc pour rester lisible sur le fond bleu foncé
         <div style={{ width: taille, height: taille, borderRadius: taille / 2, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 10px 18px rgba(0,0,0,0.45)" }}>
           <Img src={staticFile(`logos/${logo}`)} style={{ width: taille * 0.7, height: taille * 0.7, objectFit: "contain" }} />
         </div>

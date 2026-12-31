@@ -1,0 +1,304 @@
+{
+ "fichier": "Short_Immobile",
+ "titre_youtube": "Ciro Immobile : l'échec à Dortmund, puis 36 buts et le Soulier d'or 🦅",
+ "description": "Meilleur buteur de Serie A avec le Torino, raté à Dortmund et à Séville, Ciro Immobile renaît à la Lazio : 36 buts en 2020, le Soulier d'or, l'Euro 2021 et 207 buts, record du club. Il a annoncé sa retraite le 14 août 2026. #Immobile #Lazio #SerieA #CalcioItaliano #Italie",
+ "sources": [
+  "https://www.sportmediaset.mediaset.it/calcio/ciro-immobile-si-ritira-l-annuncio-dell-addio-al-calcio-sui-canali-social-del-paris-fc_115455218-202602k.shtml",
+  "https://espndeportes.espn.com/futbol/italia/nota/_/id/7237610/immobile-del-fracaso-en-alemania-y-espana-a-ser-el-rey-de-europa",
+  "https://www.tuttomercatoweb.com/serie-a/immobile-ritira-351-gol-capocannoniere-italiano-serie-2263162",
+  "https://www.nbcsports.com/soccer/news/borussia-dortmund-sends-ciro-immobile-to-sevilla-on-loan",
+  "https://www.skysports.com/football/news/11834/10514537/lazio-sign-sevilla-striker-ciro-immobile",
+  "https://www.tuttosport.com/news/calcio/serie-a/2026/08/14-150546940/immobile_dice_addio_al_calcio_ho_dato_tutto_i_numeri_da_record_di_una_leggenda_italiana",
+  "https://www.uefa.com/uefaeuro/history/news/026a-127f324b5d41-792d51bf431d-1000--turkey-0-3-italy-azzurri-begin-with-a-bang/",
+  "https://sport.sky.it/calciomercato/2025/07/10/bologna-immobile-calciomercato-news",
+  "https://www.calciomercato.com/liste/bologna-immobile-fuori-per-infortunio-nel-primo-tempo-contro-la-roma-le-sue-condizioni/bltb66c47505d506f06",
+  "https://www.agi.it/sport/news/2026-02-01/calcio-ciro-immobile-al-paris-fc-35383951/"
+ ],
+ "scenes": [
+  {
+   "type": "accroche",
+   "surtitre": "SERIE A · RECORD",
+   "lignes": [
+    {
+     "texte": "36 BUTS",
+     "couleur": "or",
+     "at": 0.45,
+     "taille": 180,
+     "pop": true
+    },
+    {
+     "texte": "EN UNE SAISON",
+     "couleur": "blanc",
+     "at": 1.99,
+     "taille": 130
+    },
+    {
+     "texte": "RECORD ÉGALÉ",
+     "couleur": "bleu",
+     "at": 4.27,
+     "taille": 130
+    }
+   ],
+   "duree": 5.3
+  },
+  {
+   "type": "joueur",
+   "prenom": "CIRO",
+   "nom": "IMMOBILE",
+   "infos": "FORMÉ À LA JUVENTUS",
+   "maillot": {
+    "couleur": "#87c1e8",
+    "manches": "#87c1e8",
+    "col": "blanc",
+    "logo": "lazio.png"
+   },
+   "stats": [],
+   "duree": 3.99
+  },
+  {
+   "type": "titre",
+   "surtitre": "PESCARA · 2011-12",
+   "lignes": [
+    {
+     "texte": "28 BUTS",
+     "couleur": "or",
+     "at": 1.56,
+     "taille": 180,
+     "pop": true
+    },
+    {
+     "texte": "MONTÉE EN SERIE A",
+     "couleur": "blanc",
+     "at": 2.48,
+     "taille": 120
+    }
+   ],
+   "duree": 3.77
+  },
+  {
+   "type": "stat",
+   "surtitre": "TORINO · 2013-14",
+   "sous": "MEILLEUR BUTEUR",
+   "petit": "DE SERIE A",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "torino.png"
+   },
+   "grand": "22 BUTS",
+   "duree": 4.31
+  },
+  {
+   "type": "stat",
+   "surtitre": "DORTMUND · 2014-15",
+   "sous": "EN BUNDESLIGA",
+   "petit": "C'EST L'ÉCHEC",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "dortmund.png"
+   },
+   "grand": "3 BUTS",
+   "duree": 4.49
+  },
+  {
+   "type": "stat",
+   "surtitre": "SÉVILLE · 2015",
+   "sous": "EN ESPAGNE",
+   "petit": "RETOUR AU TORINO",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "seville.png"
+   },
+   "grand": "ÉCHEC",
+   "duree": 3.13
+  },
+  {
+   "type": "stat",
+   "surtitre": "JUILLET 2016",
+   "sous": "NOUVEAU DÉPART",
+   "petit": "À ROME",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "lazio.png"
+   },
+   "grand": "LAZIO",
+   "duree": 2.75
+  },
+  {
+   "type": "stat",
+   "surtitre": "SAISON 2019-20",
+   "sous": "BUTS EN SERIE A",
+   "petit": "SOULIER D'OR EUROPÉEN",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "lazio.png"
+   },
+   "compte": {
+    "val": 36,
+    "suffixe": ""
+   },
+   "duree": 4.53
+  },
+  {
+   "type": "score",
+   "surtitre": "EURO · 11 JUIN 2021",
+   "e1": {
+    "nom": "TURQUIE",
+    "couleur": "rouge",
+    "ecusson": [
+     "rouge"
+    ],
+    "lettre": "T",
+    "logo": "turquie.png",
+    "drapeau": true
+   },
+   "e2": {
+    "nom": "ITALIE",
+    "couleur": "bleu",
+    "ecusson": [
+     "bleu"
+    ],
+    "lettre": "I",
+    "logo": "italie.png",
+    "drapeau": true
+   },
+   "maxMin": 90,
+   "fixe": [
+    0,
+    3
+   ],
+   "finCurseur": 1.6,
+   "tampon": {
+    "texte": "CHAMPIONS D'EUROPE",
+    "fond": "or",
+    "texteC": "fond",
+    "at": 5.68
+   },
+   "duree": 6.97
+  },
+  {
+   "type": "stat",
+   "surtitre": "SERIE A",
+   "sous": "MEILLEUR BUTEUR",
+   "petit": "2014 · 2018 · 2020 · 2022",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "lazio.png"
+   },
+   "grand": "4 FOIS",
+   "duree": 2.75
+  },
+  {
+   "type": "stat",
+   "surtitre": "RECORD DU CLUB",
+   "sous": "BUTS",
+   "petit": "AVEC LA LAZIO",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "lazio.png"
+   },
+   "compte": {
+    "val": 207,
+    "suffixe": ""
+   },
+   "duree": 4.13
+  },
+  {
+   "type": "titre",
+   "surtitre": "2024-25 · TURQUIE",
+   "lignes": [
+    {
+     "texte": "BESIKTAS",
+     "couleur": "blanc",
+     "at": 1.56,
+     "taille": 170,
+     "pop": true
+    }
+   ],
+   "duree": 3.71
+  },
+  {
+   "type": "stat",
+   "surtitre": "BOLOGNE · 2025-26",
+   "sous": "EN 9 MATCHS",
+   "petit": "BLESSÉ AU 1ER MATCH",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "bologna.png"
+   },
+   "grand": "0 BUT",
+   "duree": 3.77
+  },
+  {
+   "type": "stat",
+   "surtitre": "FÉVRIER 2026",
+   "sous": "DERNIÈRE AVENTURE",
+   "petit": "LIGUE 1",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "paris-fc.png"
+   },
+   "grand": "PARIS FC",
+   "duree": 4.29
+  },
+  {
+   "type": "titre",
+   "surtitre": "14 AOÛT 2026",
+   "lignes": [
+    {
+     "texte": "RETRAITE",
+     "couleur": "or",
+     "at": 3.6,
+     "taille": 180,
+     "pop": true
+    },
+    {
+     "texte": "À 36 ANS",
+     "couleur": "blanc",
+     "at": 2.14,
+     "taille": 150
+    }
+   ],
+   "duree": 4.57
+  },
+  {
+   "type": "cta",
+   "ligne1": "MEILLEUR BUTEUR",
+   "ligne2": "ITALIEN EN 10 ANS ?",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "lazio.png"
+   },
+   "duree": 5.68
+  }
+ ]
+}

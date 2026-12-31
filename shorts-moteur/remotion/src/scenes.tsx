@@ -201,10 +201,14 @@ export const Frise: React.FC<{ dur: number; etapes: EtapeT[]; surtitre?: string;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const ats = ETAPES.map((e) => e.at * fps);
-  const bas = interpolate(frame, [ats[0], ats[1], ats[1] + 1, ats[2], ats[2] + 1, ats[3]], [0, 205, 205, 410, 410, 615], {
-    ...clamp,
-    easing: Easing.inOut(Easing.cubic),
-  });
+  // la ligne descend d'une étape à l'autre (fonctionne de 1 à 4 étapes)
+  const kIn: number[] = [ats[0]];
+  const kOut: number[] = [0];
+  for (let i = 1; i < ats.length; i++) {
+    if (i > 1) { kIn.push(ats[i - 1] + 1); kOut.push(205 * (i - 1)); }
+    kIn.push(ats[i]); kOut.push(205 * i);
+  }
+  const bas = kIn.length > 1 ? interpolate(frame, kIn, kOut, { ...clamp, easing: Easing.inOut(Easing.cubic) }) : 0;
   const actifIdx = ats.filter((a) => frame >= a).length - 1;
   return (
     <Scene dur={dur} surtitre={surtitre}>

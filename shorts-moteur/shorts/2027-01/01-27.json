@@ -1,0 +1,357 @@
+{
+ "fichier": "Short_Buffon",
+ "titre_youtube": "Buffon : 176 sélections, 10 scudettos… et jamais de Ligue des champions 🧤",
+ "description": "Débuts à 17 ans contre le Milan de Baggio et Weah, gardien le plus cher du monde en 2001, champion du monde 2006, fidèle à la Juve en Serie B, 974 minutes sans encaisser. Gianluigi Buffon fête ses 49 ans le 28 janvier. #Buffon #Juventus #Parma #CalcioItaliano #Italie",
+ "sources": [
+  "https://legaseriea.it/serie-a/news/31-anni-fa-buffon-debuttava-in-serie-a",
+  "https://goal.com/it/notizie/parma-milan-1995-25-anni-fa-lesordio-da-urlo-in-serie-a-di-buffon/sondg02rmit01nktpm4lwgfvg",
+  "https://sport.sky.it/calcio/2008/11/15/la_scheda_di_gianluigi_buffon",
+  "https://football-italia.net/on-this-day-juventus-sign-buffon",
+  "https://tg24.sky.it/sport/approfondimenti/gianluigi-buffon",
+  "https://www.bbc.com/sport/football/66378584",
+  "https://www.theguardian.com/football/2023/aug/02/gianluigi-buffon-retires-at-age-45-italy-parma-juventus-psg",
+  "https://www.theguardian.com/football/2016/mar/20/torino-juventus-serie-a-match-report-gianluigi-buffon-record",
+  "https://www.reuters.com/sports/soccer/italian-keeper-buffon-hangs-up-gloves-after-28-years-2023-08-02",
+  "https://sport.sky.it/calcio/nazionale/2026/04/02/buffon-dimissioni-capo-delegazione-nazionale-italia",
+  "https://www.repubblica.it/sport/calcio/2026/12/30/news/buffon_podcast_studio_diploma-425836200",
+  "https://www.ilpost.it/2026/12/30/gianluigi-buffon-calcio-nazionale-diploma"
+ ],
+ "scenes": [
+  {
+   "type": "accroche",
+   "surtitre": "DEUX RECORDS",
+   "lignes": [
+    {
+     "texte": "176",
+     "couleur": "or",
+     "at": 0.45,
+     "taille": 180,
+     "pop": true
+    },
+    {
+     "texte": "SÉLECTIONS",
+     "couleur": "blanc",
+     "at": 1.05,
+     "taille": 130
+    },
+    {
+     "texte": "657 EN SERIE A",
+     "couleur": "bleu",
+     "at": 2.35,
+     "taille": 130
+    }
+   ],
+   "duree": 6.8
+  },
+  {
+   "type": "joueur",
+   "prenom": "GIANLUIGI",
+   "nom": "BUFFON",
+   "infos": "NÉ LE 28 JANVIER 1978",
+   "maillot": {
+    "couleur": "jaune",
+    "manches": "jaune",
+    "col": "#1d3f8f",
+    "logo": "parma.png"
+   },
+   "stats": [
+    {
+     "v": 49,
+     "l": "ANS DEMAIN",
+     "at": 2.74
+    }
+   ],
+   "duree": 4.01
+  },
+  {
+   "type": "score",
+   "surtitre": "SERIE A · 19 NOVEMBRE 1995",
+   "e1": {
+    "nom": "PARME",
+    "couleur": "jaune",
+    "ecusson": [
+     "jaune"
+    ],
+    "lettre": "P",
+    "logo": "parma.png"
+   },
+   "e2": {
+    "nom": "MILAN",
+    "couleur": "#d6111e",
+    "ecusson": [
+     "#d6111e",
+     "noir"
+    ],
+    "lettre": "M",
+    "logo": "milan.png"
+   },
+   "maxMin": 90,
+   "fixe": [
+    0,
+    0
+   ],
+   "finCurseur": 1.5,
+   "tampon": {
+    "texte": "1ER MATCH À 17 ANS",
+    "fond": "or",
+    "texteC": "fond",
+    "at": 0.88
+   },
+   "duree": 5.91
+  },
+  {
+   "type": "stat",
+   "surtitre": "12 MAI 1999 · MOSCOU",
+   "sous": "AVEC PARME",
+   "petit": "3-0 CONTRE MARSEILLE",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "parma.png"
+   },
+   "grand": "COUPE UEFA",
+   "duree": 3.47
+  },
+  {
+   "type": "stat",
+   "surtitre": "JUILLET 2001",
+   "sous": "RECORD",
+   "petit": "POUR UN GARDIEN",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "juventus.png"
+   },
+   "grand": "52 M€",
+   "duree": 5.83
+  },
+  {
+   "type": "titre",
+   "surtitre": "MONDIAL 2006",
+   "lignes": [
+    {
+     "texte": "2 BUTS",
+     "couleur": "or",
+     "at": 1.7,
+     "taille": 170,
+     "pop": true
+    },
+    {
+     "texte": "EN 7 MATCHS",
+     "couleur": "blanc",
+     "at": 2.34,
+     "taille": 140
+    },
+    {
+     "texte": "CHAMPION",
+     "couleur": "bleu",
+     "at": 3.26,
+     "taille": 150
+    }
+   ],
+   "flash": 3.26,
+   "duree": 4.65
+  },
+  {
+   "type": "stat",
+   "surtitre": "SERIE B · 2006-07",
+   "sous": "EN SERIE B",
+   "petit": "CHAMPION DU MONDE",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "juventus.png"
+   },
+   "grand": "IL RESTE",
+   "duree": 3.73
+  },
+  {
+   "type": "stat",
+   "surtitre": "AVEC LA JUVENTUS",
+   "sous": "SCUDETTOS",
+   "petit": "RECORD",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "juventus.png"
+   },
+   "compte": {
+    "val": 10,
+    "suffixe": ""
+   },
+   "duree": 3.55
+  },
+  {
+   "type": "frise",
+   "surtitre": "LIGUE DES CHAMPIONS",
+   "entete": "3 FINALES PERDUES",
+   "etapes": [
+    {
+     "d": "2003",
+     "t": "CONTRE MILAN",
+     "c": "rouge",
+     "at": 2.3
+    },
+    {
+     "d": "2015",
+     "t": "CONTRE LE BARÇA",
+     "c": "rouge",
+     "at": 2.44
+    },
+    {
+     "d": "2017",
+     "t": "CONTRE LE REAL",
+     "c": "rouge",
+     "at": 3.3
+    }
+   ],
+   "duree": 4.29
+  },
+  {
+   "type": "stat",
+   "surtitre": "20 MARS 2016",
+   "sous": "MINUTES",
+   "petit": "SANS ENCAISSER",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "juventus.png"
+   },
+   "compte": {
+    "val": 974,
+    "suffixe": ""
+   },
+   "duree": 7.65
+  },
+  {
+   "type": "stat",
+   "surtitre": "2021-2023",
+   "sous": "SON DERNIER CLUB",
+   "petit": "LÀ OÙ TOUT A COMMENCÉ",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "parma.png"
+   },
+   "grand": "PARME",
+   "duree": 3.31
+  },
+  {
+   "type": "titre",
+   "surtitre": "2 AOÛT 2023",
+   "lignes": [
+    {
+     "texte": "FIN",
+     "couleur": "blanc",
+     "at": 0.34,
+     "taille": 170
+    },
+    {
+     "texte": "À 45 ANS",
+     "couleur": "or",
+     "at": 2.12,
+     "taille": 170,
+     "pop": true
+    }
+   ],
+   "duree": 2.96
+  },
+  {
+   "type": "stat",
+   "surtitre": "AOÛT 2023",
+   "sous": "CHEF DE DÉLÉGATION",
+   "petit": "DE L'ITALIE",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "italie.png"
+   },
+   "grand": "NAZIONALE",
+   "duree": 3.91
+  },
+  {
+   "type": "score",
+   "surtitre": "BARRAGES · 31 MARS 2026",
+   "e1": {
+    "nom": "BOSNIE",
+    "couleur": "#5b8def",
+    "ecusson": [
+     "#5b8def"
+    ],
+    "lettre": "B",
+    "logo": "bosnie.png",
+    "drapeau": true
+   },
+   "e2": {
+    "nom": "ITALIE",
+    "couleur": "bleu",
+    "ecusson": [
+     "bleu"
+    ],
+    "lettre": "I",
+    "logo": "italie.png",
+    "drapeau": true
+   },
+   "maxMin": 120,
+   "fixe": [
+    1,
+    1
+   ],
+   "finCurseur": 1.5,
+   "tampon": {
+    "texte": "IL DÉMISSIONNE",
+    "fond": "rouge",
+    "texteC": "blanc",
+    "at": 3.3
+   },
+   "duree": 4.53
+  },
+  {
+   "type": "titre",
+   "surtitre": "AUJOURD'HUI",
+   "lignes": [
+    {
+     "texte": "RETOUR",
+     "couleur": "blanc",
+     "at": 0.84,
+     "taille": 160
+    },
+    {
+     "texte": "À L'ÉCOLE",
+     "couleur": "or",
+     "at": 1.46,
+     "taille": 170,
+     "pop": true
+    }
+   ],
+   "duree": 3.25
+  },
+  {
+   "type": "cta",
+   "ligne1": "LE PLUS GRAND",
+   "ligne2": "GARDIEN ?",
+   "ecusson": {
+    "couleurs": [
+     "bleu"
+    ],
+    "lettre": "X",
+    "logo": "juventus.png"
+   },
+   "duree": 4.8
+  }
+ ]
+}
